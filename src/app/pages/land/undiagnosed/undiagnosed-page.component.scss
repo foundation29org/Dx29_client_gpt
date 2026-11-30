@@ -14,19 +14,18 @@ $duration: 200ms;
 $ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
 /* ============================================================
-   HERO SECTION – fade-in al cargar
+   HERO SECTION – fade-in al cargar (solo los elementos de debajo del título)
    ============================================================ */
 @keyframes heroFadeIn {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.hero-section {
-  animation: heroFadeIn 0.7s $ease-out-expo both;
-}
-
 /* ============================================================
    TÍTULO
+   Sin animación de entrada, ni aquí ni en .hero-section: el título es el LCP
+   en móvil y Chrome no cuenta un elemento con opacidad 0. Con el fade, el LCP
+   se medía cuando Angular volvía a pintar la página, segundos después.
    ============================================================ */
 .hero-title {
   font-weight: 700;
@@ -34,7 +33,6 @@ $ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--text-color, #fff);
-  animation: heroFadeIn 0.8s $ease-out-expo 0.1s both;
 }
 
 /* ============================================================
