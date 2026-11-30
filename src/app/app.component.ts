@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, NgZone, Inject, DOCUMENT, Optional, PLATFORM_ID, REQUEST } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
-import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { Router, NavigationEnd, NavigationStart, ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { filter, map, mergeMap } from 'rxjs/operators';
 import { Title, Meta } from '@angular/platform-browser';
@@ -41,6 +41,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private statusChangeSubscription?: Subscription;
   private langChangeSubscription?: Subscription;
   private cookieInitializedSubscription?: Subscription;
+  private reloadOnNavigationSubscription?: Subscription;
   private cookieConsentInitialized: boolean = false;
   private cookieConsentPopupInitialized: boolean = false;
   private cookieConsentScriptPromise?: Promise<void>;
@@ -239,9 +240,48 @@ export class AppComponent implements OnInit, OnDestroy {
       // Usuario aceptó las cookies - cargar analytics
       this.analyticsService.setCookieConsent(true);
     } else if (event.status === 'deny') {
-      // Usuario rechazó las cookies - no cargar analytics
-      this.analyticsService.setCookieConsent(false);
+      // Usuario rechazó las cookies, o las retiró tras aceptarlas
+      const trackingLoaded = this.analyticsService.hasLoadedTrackingScripts();
+      this.analyticsService.withdrawCookieConsent();
+      if (trackingLoaded) {
+        this.unloadTrackingScripts();
+      }
     }
+  }
+
+  /**
+   * gtag.js no se puede descargar de la página: hay que recargarla. El banner ya ha guardado
+   * «deny», así que no vuelve a cargarse. Si la recarga perdería algo (diagnósticos en pantalla
+   * o texto escrito), se espera a que el usuario cambie de página, que también lo perdería; hasta
+   * entonces gtag queda anulado (analytics.service.ts).
+   */
+  private unloadTrackingScripts(): void {
+    const win = this.document.defaultView;
+    if (!win) return;
+
+    if (!this.unloadGuardEnabled && !this.hasTypedText()) {
+      win.location.reload();
+      return;
+    }
+
+    if (this.reloadOnNavigationSubscription) return;
+    this.reloadOnNavigationSubscription = this.router.events
+      .pipe(filter((event): event is NavigationStart => event instanceof NavigationStart))
+      .subscribe((event) => {
+        // Si ha vuelto a aceptar entretanto, no hace falta
+        if (this.analyticsService.hasCookieConsent()) return;
+        const target = new URL(event.url, win.location.href);
+        if (target.pathname === win.location.pathname) return;
+        this.updateUnloadGuard(false);
+        win.location.assign(target.href);
+      });
+  }
+
+  private hasTypedText(): boolean {
+    const fields = this.document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'textarea, input[type="text"], input[type="search"], input:not([type])'
+    );
+    return Array.from(fields).some((field) => field.value.trim() !== '');
   }
 
 
@@ -393,6 +433,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.cookieInitializedSubscription) {
       this.cookieInitializedSubscription.unsubscribe();
     }
+    this.reloadOnNavigationSubscription?.unsubscribe();
     this.langChangeSubscription?.unsubscribe();
     this.updateUnloadGuard(false);
   }

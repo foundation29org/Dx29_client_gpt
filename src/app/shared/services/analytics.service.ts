@@ -24,6 +24,17 @@ const INTEGRATION_URL_PARAMS = [
   'codpaciente', 'numerohc', 'episodio'
 ];
 
+// Cookies de GA4 (_ga, _ga_<id>), Google Ads (_gcl_*) y Hotjar (_hj*): se borran al retirar el
+// consentimiento. Google Ads también puede dejar _gcl_* en localStorage.
+const ANALYTICS_STORAGE_KEY = /^(_ga|_gid|_gat|_gcl_|_hj)/;
+
+const CONSENT_DENIED = {
+  analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+};
+const CONSENT_GRANTED = {
+  analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -31,8 +42,16 @@ export class AnalyticsService {
   
   private googleAnalyticsLoaded = false;
   private googleAdsLoaded = false;
+  // Script insertado y aún sin cargar: evita insertarlo dos veces si se acepta, se rechaza y se
+  // vuelve a aceptar mientras carga
+  private googleAnalyticsPending = false;
+  private googleAdsPending = false;
   private hotjarLoaded = false;
   private cookieConsentGiven = false;
+  // Se ha insertado el script de GA, Ads o Hotjar en este documento (haya terminado de cargar o no)
+  private trackingScriptsRequested = false;
+  // gtag real mientras está sustituido por uno vacío tras retirar el consentimiento
+  private pausedGtag?: (...args: any[]) => void;
   // URL con la que se abrió el documento, antes de que el usuario navegue
   private readonly landingUrl: string;
 
@@ -50,11 +69,14 @@ export class AnalyticsService {
   setCookieConsent(consent: boolean): void {
     this.cookieConsentGiven = consent;
     if (consent) {
+      this.resumeTracking();
       this.loadGoogleAnalytics();
       this.loadGoogleAds();
       if (HOTJAR_ENABLED) {
         this.loadHotjar();
       }
+    } else {
+      this.stopTracking();
     }
   }
 
@@ -66,10 +88,102 @@ export class AnalyticsService {
   }
 
   /**
+   * Si en este documento se llegó a pedir GA, Ads o Hotjar. Tras retirar el consentimiento, solo
+   * una recarga quita esos scripts de la página.
+   */
+  hasLoadedTrackingScripts(): boolean {
+    return this.trackingScriptsRequested;
+  }
+
+  /**
+   * El usuario rechaza las cookies en el banner, o las retira tras aceptarlas: además de parar
+   * el seguimiento se borran las cookies de analítica. (Si el banner no llega a cargar se llama
+   * solo a setCookieConsent(false): no se sabe qué eligió y sus cookies se conservan.)
+   */
+  withdrawCookieConsent(): void {
+    this.setCookieConsent(false);
+    this.deleteAnalyticsStorage();
+  }
+
+  /**
+   * Google no documenta cómo parar gtag.js ya cargado: ga-disable-<id> solo está documentado
+   * antes de cualquier gtag(), y con el consentimiento denegado las etiquetas siguen mandando
+   * pings sin cookies. Aquí se corta lo que depende de la app; app.component recarga la página
+   * para quitar el script.
+   */
+  private stopTracking(): void {
+    const win = this.document?.defaultView as any;
+    if (!win) return;
+
+    const analyticsId = this.getGoogleAnalyticsId();
+    if (analyticsId) {
+      win[`ga-disable-${analyticsId}`] = true;
+    }
+
+    if (typeof win.gtag === 'function' && !this.pausedGtag) {
+      win.gtag('consent', 'update', CONSENT_DENIED);
+      // Las llamadas directas a gtag (navbar, feedback, conversión de Ads…) dejan de llegar a Google
+      this.pausedGtag = win.gtag;
+      win.gtag = () => {};
+    }
+  }
+
+  /** Vuelve a aceptar en el mismo documento, sin recarga de por medio */
+  private resumeTracking(): void {
+    const win = this.document?.defaultView as any;
+    if (!win) return;
+
+    const analyticsId = this.getGoogleAnalyticsId();
+    if (analyticsId) {
+      delete win[`ga-disable-${analyticsId}`];
+    }
+
+    if (this.pausedGtag) {
+      win.gtag = this.pausedGtag;
+      this.pausedGtag = undefined;
+      win.gtag('consent', 'update', CONSENT_GRANTED);
+    }
+  }
+
+  private deleteAnalyticsStorage(): void {
+    const win = this.document?.defaultView;
+    const hostname = win?.location?.hostname;
+    if (!win || !hostname) return;
+
+    // gtag guarda _ga en el dominio más alto que admite (.dxgpt.app también desde eu.dxgpt.app):
+    // se borra sin dominio y con cada dominio padre
+    const labels = hostname.split('.');
+    const domains = [''];
+    for (let i = 0; i < labels.length - 1; i++) {
+      domains.push(`; domain=.${labels.slice(i).join('.')}`);
+    }
+
+    try {
+      for (const entry of this.document.cookie.split(';')) {
+        const name = entry.split('=')[0].trim();
+        if (!ANALYTICS_STORAGE_KEY.test(name)) continue;
+        for (const domain of domains) {
+          this.document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+        }
+      }
+
+      const storage = win.localStorage;
+      for (let i = storage.length - 1; i >= 0; i--) {
+        const key = storage.key(i);
+        if (key && ANALYTICS_STORAGE_KEY.test(key)) {
+          storage.removeItem(key);
+        }
+      }
+    } catch (error) {
+      console.warn('No se pudieron borrar las cookies de analítica', error);
+    }
+  }
+
+  /**
    * Carga Google Analytics dinámicamente (solo tras consentimiento en EU mode)
    */
   loadGoogleAnalytics(gaId?: string): void {
-    if (this.googleAnalyticsLoaded || !this.document || this.isUntrackedDocument()) return;
+    if (this.googleAnalyticsLoaded || this.googleAnalyticsPending || !this.document || this.isUntrackedDocument()) return;
 
     const analyticsId = gaId || this.getGoogleAnalyticsId();
     if (!analyticsId) return;
@@ -78,8 +192,13 @@ export class AnalyticsService {
     const script = this.document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsId}`;
-    
+    script.onerror = () => { this.googleAnalyticsPending = false; };
+
     script.onload = () => {
+      this.googleAnalyticsPending = false;
+      // Consentimiento retirado mientras cargaba el script
+      if (!this.cookieConsentGiven) return;
+
       // Inicializar gtag
       (window as any).dataLayer = (window as any).dataLayer || [];
       function gtag(...args: any[]) {
@@ -92,6 +211,8 @@ export class AnalyticsService {
       this.googleAnalyticsLoaded = true;
     };
 
+    this.googleAnalyticsPending = true;
+    this.trackingScriptsRequested = true;
     this.document.head.appendChild(script);
   }
 
@@ -99,7 +220,7 @@ export class AnalyticsService {
    * Carga Google Ads dinámicamente (para tracking de conversiones)
    */
   loadGoogleAds(): void {
-    if (this.googleAdsLoaded || !this.document || this.isUntrackedDocument()) return;
+    if (this.googleAdsLoaded || this.googleAdsPending || !this.document || this.isUntrackedDocument()) return;
 
     const adsConfig = this.getGoogleAdsConfig();
     if (!adsConfig) return;
@@ -108,8 +229,13 @@ export class AnalyticsService {
     const script = this.document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${adsConfig.primaryId}`;
-    
+    script.onerror = () => { this.googleAdsPending = false; };
+
     script.onload = () => {
+      this.googleAdsPending = false;
+      // Consentimiento retirado mientras cargaba el script
+      if (!this.cookieConsentGiven) return;
+
       // Asegurar que dataLayer existe
       (window as any).dataLayer = (window as any).dataLayer || [];
       
@@ -132,6 +258,8 @@ export class AnalyticsService {
       this.googleAdsLoaded = true;
     };
 
+    this.googleAdsPending = true;
+    this.trackingScriptsRequested = true;
     this.document.head.appendChild(script);
   }
 
@@ -224,6 +352,7 @@ export class AnalyticsService {
     })(window as any, this.document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
 
     this.hotjarLoaded = true;
+    this.trackingScriptsRequested = true;
   }
 
   /**
@@ -247,7 +376,7 @@ export class AnalyticsService {
    * Verifica si Google Analytics está disponible
    */
   isGoogleAnalyticsAvailable(): boolean {
-    return this.googleAnalyticsLoaded && typeof gtag !== 'undefined';
+    return this.cookieConsentGiven && this.googleAnalyticsLoaded && typeof gtag !== 'undefined';
   }
 
   /**
