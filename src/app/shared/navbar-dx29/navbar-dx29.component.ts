@@ -366,7 +366,7 @@ export class NavbarD29Component implements OnDestroy {
     var secs = this.getElapsedSeconds();
     try {
       if (typeof gtag === 'function') {
-        gtag('event', category, { 'myuuid': localStorage.getItem('uuid'), 'event_label': secs });
+        gtag('event', category, { 'event_label': secs }); // sin myuuid: no va a Google
       }
     } catch (error) {
       this.insightsService.trackException(error);

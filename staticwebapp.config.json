@@ -40,7 +40,8 @@
     {
       "route": "/result/*",
       "headers": {
-        "X-Robots-Tag": "noindex, nofollow"
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "strict-origin"
       }
     },
     {

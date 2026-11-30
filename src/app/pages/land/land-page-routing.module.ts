@@ -12,6 +12,7 @@ import { Foundation29Component } from "./foundation29/foundation29.component";
 import { IntegrationComponent } from "./integration/integration.component";
 import { BetaPageComponent } from "./beta/beta-page.component";
 import { RESULT_SEO, SEO_ROUTES } from "../../shared/seo/seo-routes";
+import { reloadIntoPermalink, reloadOutOfPermalink } from "./permalink-view/permalink-page.guards";
 
 const routes: Routes = [
   {
@@ -108,6 +109,8 @@ const routes: Routes = [
       {
         path: 'result/:id',
         component: PermalinkViewPageComponent,
+        canActivate: [reloadIntoPermalink],
+        canDeactivate: [reloadOutOfPermalink],
         data: {
           title: 'permalink.title',
           ...RESULT_SEO
