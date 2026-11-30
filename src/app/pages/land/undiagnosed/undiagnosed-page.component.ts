@@ -637,23 +637,26 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         this.shouldShowQuestionsPage = config?.links?.beta === true;
     }
 
-    lauchEvent(category: string) {
+    // category va a App Insights tal cual. gaCategory es el nombre para GA4 cuando category
+    // lleva el diagnóstico o datos del iframe; con null el evento no va a GA4. myuuid no
+    // llega a GA4 (AnalyticsService solo le pasa algunas propiedades).
+    lauchEvent(category: string, gaCategory: string | null = category) {
         var secs = this.getElapsedSeconds();
-        const eventProperties = { 
-            'myuuid': this.myuuid, 
+        const eventProperties = {
+            'myuuid': this.myuuid,
             'event_label': secs,
             'elapsed_seconds': secs
         };
 
         // Usar el nuevo servicio de analytics unificado
-        this.analyticsService.trackEvent(category, eventProperties);
+        this.analyticsService.trackEvent(category, eventProperties, gaCategory);
 
-        // Mantener compatibilidad con el código existente para eventos específicos
+        // Mantener compatibilidad con el código existente para eventos específicos (solo App Insights)
         if (category == "Info Disease") {
             var subcate = 'Info Disease - ' + this.selectedDisease;
-            this.analyticsService.trackEvent(subcate, eventProperties);
+            this.analyticsService.trackEvent(subcate, eventProperties, null);
             subcate = 'Info quest - ' + this.selectedDisease + ' - ' + this.selectedQuestion;
-            this.analyticsService.trackEvent(subcate, eventProperties);
+            this.analyticsService.trackEvent(subcate, eventProperties, null);
         }
     }
 
@@ -2264,15 +2267,16 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         //window.scrollTo(0, 0);
         
         this.lauchEvent("Search Disease");
+        // Los eventos con centro, ámbito o especialidad en el nombre van solo a App Insights
         if(this.hasIframeParams()){
             if(this.iframeParams.centro){
-                this.lauchEvent("Search centro: " + this.iframeParams.centro);
+                this.lauchEvent("Search centro: " + this.iframeParams.centro, null);
             }
             if(this.iframeParams.ambito){
-                this.lauchEvent("Search ambito: " + this.iframeParams.ambito);
+                this.lauchEvent("Search ambito: " + this.iframeParams.ambito, null);
             }
             if(this.iframeParams.especialidad){
-                this.lauchEvent("Search especialidad: " + this.iframeParams.especialidad);
+                this.lauchEvent("Search especialidad: " + this.iframeParams.especialidad, null);
             }
             if(this.iframeParams.medicalText){
                 this.lauchEvent("Search medicalText: [present]");
@@ -2403,7 +2407,8 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             return;
         }
 
-        let infoOptionEvent = this.getInfoOptionEvent(questionType);
+        const infoOptionGaEvent = this.getInfoOptionEvent(questionType);
+        let infoOptionEvent = infoOptionGaEvent;
         if(this.hasIframeParams()){
             if(this.iframeParams.centro){
                 infoOptionEvent += " centro: " + this.iframeParams.centro;
@@ -2418,7 +2423,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                 infoOptionEvent += " medicalText: [present]";
             }
         }
-        this.lauchEvent(infoOptionEvent);
+        this.lauchEvent(infoOptionEvent, infoOptionGaEvent);
 
         var value = {
             questionType,
@@ -2439,15 +2444,16 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                     }
                     this.loadingAnswerAI = false;
                     this.lauchEvent("Info Disease");
+                    // Con centro, ámbito o especialidad en el nombre: solo App Insights
                     if(this.hasIframeParams()){
                         if(this.iframeParams.centro){
-                            this.lauchEvent("Info centro: " + this.iframeParams.centro);
+                            this.lauchEvent("Info centro: " + this.iframeParams.centro, null);
                         }
                         if(this.iframeParams.ambito){
-                            this.lauchEvent("Info ambito: " + this.iframeParams.ambito);
+                            this.lauchEvent("Info ambito: " + this.iframeParams.ambito, null);
                         }
                         if(this.iframeParams.especialidad){
-                            this.lauchEvent("Info especialidad: " + this.iframeParams.especialidad);
+                            this.lauchEvent("Info especialidad: " + this.iframeParams.especialidad, null);
                         }
                         if(this.iframeParams.medicalText){
                             this.lauchEvent("Info medicalText: [present]");
@@ -2558,7 +2564,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         this.symptomsDifferencial = [];
         this.selectedInfoDiseaseIndex = diseaseIndex;
         var nameEvent = 'Undiagnosed - Select Disease - ' + this.topRelatedConditions[this.selectedInfoDiseaseIndex].name;
-        this.lauchEvent(nameEvent);
+        this.lauchEvent(nameEvent, 'Undiagnosed - Select Disease');
         let ngbModalOptions: NgbModalOptions = {
             keyboard: true,
             windowClass: 'ModalClass-lg',// xl, lg, sm
@@ -2812,18 +2818,19 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                 isInIframe: this.isInIframe
             });
 
-            // Mantener logs internos para compatibilidad
+            // Mantener logs internos para compatibilidad (los que llevan el centro, ámbito o
+            // especialidad en el nombre van solo a App Insights)
             this.lauchEvent("Parameters received");
-            if (params.centro) this.lauchEvent("Center: " + params.centro);
-            if (params.ambito) this.lauchEvent("Ambito: " + params.ambito);
-            if (params.especialidad) this.lauchEvent("Esp.: " + params.especialidad);
+            if (params.centro) this.lauchEvent("Center: " + params.centro, null);
+            if (params.ambito) this.lauchEvent("Ambito: " + params.ambito, null);
+            if (params.especialidad) this.lauchEvent("Esp.: " + params.especialidad, null);
             if (params.ambito || params.especialidad || params.centro) {
                 const medicalData = {
                     ambito: params.ambito || '',
                     especialidad: params.especialidad || '',
                     centro: params.centro || ''
                 };
-                this.lauchEvent("All par: " + JSON.stringify(medicalData));
+                this.lauchEvent("All par: " + JSON.stringify(medicalData), null);
             }
     
             if (this.isInIframe) this.lauchEvent("Iframe execution");
@@ -2919,10 +2926,8 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         var value = { value: this.symtpmsLabel + " " + this.medicalTextOriginal + " Call Text: " + this.medicalTextEng, myuuid: this.myuuid, lang: this.lang, vote: valueVote, topRelatedConditions: this.topRelatedConditions, versionModel: votedModel, fileNames: fileNames }
         this.subscription.add(this.apiDx29ServerService.opinion(value)
             .subscribe(async (res: any) => {
+                // Sin los nombres de archivo: pueden llevar el nombre del paciente
                 this.analyticsService.trackEvent("user_vote", { vote: valueVote, model: votedModel });
-                if(this.selectedFiles.length > 0){
-                    this.analyticsService.trackEvent("fileNames", { fileNames: fileNames });
-                }
 
                 this.sendingVote = false;
                 // Tras un voto negativo se ofrece el modo avanzado; si lo lanza, el resto

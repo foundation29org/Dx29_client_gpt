@@ -340,6 +340,8 @@ export class PermalinkViewPageComponent implements OnInit, OnDestroy {
   }
 
   trackDonateClick(): void {
+    // permalinkId solo llega a App Insights: AnalyticsService no lo pasa a GA4, que además no
+    // se carga en /result/
     this.analyticsService.trackEvent('Donate click - permalink', {
       permalinkId: this.permalinkId
     });
