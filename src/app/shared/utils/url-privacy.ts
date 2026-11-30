@@ -1,8 +1,9 @@
 // Las URLs de entrada pueden traer el caso o datos del paciente: foundation29.org abre DxGPT con
 // ?medicalText=<caso> y una historia clínica lo hace con ?codpaciente=, ?numerohc=, ?episodio=…
 // Para la telemetría se conserva el nombre de cada parámetro y se tapa su valor, salvo los de
-// campañas (utm_*, gclid) y el idioma.
-const KEPT_URL_PARAMS = /^(utm_[a-z_]+|gclid|lang)$/i;
+// campañas (utm_*, gclid), el idioma y los que dicen desde qué centro y servicio se usa, que no
+// son del paciente ni del profesional.
+const KEPT_URL_PARAMS = /^(utm_[a-z_]+|gclid|lang|centro|ambito|especialidad|servicio|turno)$/i;
 const REDACTED = '[redacted]';
 
 /**
