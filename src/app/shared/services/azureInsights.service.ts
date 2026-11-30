@@ -1,6 +1,22 @@
 import { Injectable } from '@angular/core';
-import type { ApplicationInsights } from '@microsoft/applicationinsights-web';
+import type { ApplicationInsights, ITelemetryItem } from '@microsoft/applicationinsights-web';
 import { environment } from 'environments/environment';
+import { redactUrlParams } from '../utils/url-privacy';
+
+// El SDK manda la URL de la página (uri) y la de procedencia (refUri) en cada vista de página y en
+// sus tiempos de carga (browserTimings); las de entrada pueden traer el caso o datos del paciente
+function redactTelemetryUrls(item: ITelemetryItem): boolean {
+  const containers = [item.baseData, item.baseData?.['properties'], item.data];
+  for (const container of containers) {
+    if (!container || typeof container !== 'object') continue;
+    for (const field of ['uri', 'refUri']) {
+      if (typeof container[field] === 'string') {
+        container[field] = redactUrlParams(container[field]);
+      }
+    }
+  }
+  return true;
+}
 
 @Injectable({
   providedIn: "root"
@@ -50,6 +66,7 @@ export class InsightsService {
           }
         });
         this.appInsights.loadAppInsights();
+        this.appInsights.addTelemetryInitializer(redactTelemetryUrls);
         this.initialized = true;
         this.flushQueuedTelemetry();
       })

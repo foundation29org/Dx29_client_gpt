@@ -17,8 +17,12 @@ const GA4_ALLOWED_PARAMS = ['event_label', 'elapsed_seconds', 'vote', 'model', '
 const RESULT_PATH = /^\/result\/[^/]+/;
 
 // Parámetros con los que las integraciones (iframe o enlace) pasan el caso, el paciente o el
-// centro (iframe-params.service.ts). GA4 manda la URL con la query en cada evento.
-const INTEGRATION_URL_PARAMS = ['medicalText', 'id_paciente', 'centro', 'ambito', 'especialidad', 'turno', 'servicio'];
+// centro (iframe-params.service.ts). GA4 manda la URL con la query en cada evento. codpaciente,
+// numerohc y episodio llegan desde una historia clínica que abre dxgpt.app.
+const INTEGRATION_URL_PARAMS = [
+  'medicalText', 'id_paciente', 'centro', 'ambito', 'especialidad', 'turno', 'servicio',
+  'codpaciente', 'numerohc', 'episodio'
+];
 
 @Injectable({
   providedIn: 'root'
