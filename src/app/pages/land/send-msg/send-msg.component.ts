@@ -121,7 +121,7 @@ lauchEvent(category: string) {
   var secs = this.getElapsedSeconds();
   try {
     if (typeof gtag === 'function') {
-      gtag('event', category, { 'myuuid': this.myuuid, 'event_label': secs });
+      gtag('event', category, { 'event_label': secs }); // sin myuuid: no va a Google
     }
   } catch (error) {
     this.insightsService.trackException(error);

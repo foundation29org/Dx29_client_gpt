@@ -9,6 +9,21 @@ declare let gtag: any;
 // verificada en producción en la versión 0.0133.
 const HOTJAR_ENABLED = false;
 
+// Lo único que va a GA4 (Google) de las propiedades de un evento. El resto (myuuid,
+// permalinkId, datos del iframe, nombres de archivo…) solo va a App Insights.
+const GA4_ALLOWED_PARAMS = ['event_label', 'elapsed_seconds', 'vote', 'model', 'isInIframe', 'tenantId', 'timestamp'];
+
+// /result/<id>: el id basta para abrir el informe
+const RESULT_PATH = /^\/result\/[^/]+/;
+
+// Parámetros con los que las integraciones (iframe o enlace) pasan el caso, el paciente o el
+// centro (iframe-params.service.ts). GA4 manda la URL con la query en cada evento. codpaciente,
+// numerohc y episodio llegan desde una historia clínica que abre dxgpt.app.
+const INTEGRATION_URL_PARAMS = [
+  'medicalText', 'id_paciente', 'centro', 'ambito', 'especialidad', 'turno', 'servicio',
+  'codpaciente', 'numerohc', 'episodio'
+];
+
 @Injectable({
   providedIn: 'root'
 })
@@ -18,11 +33,15 @@ export class AnalyticsService {
   private googleAdsLoaded = false;
   private hotjarLoaded = false;
   private cookieConsentGiven = false;
+  // URL con la que se abrió el documento, antes de que el usuario navegue
+  private readonly landingUrl: string;
 
   constructor(
     private insightsService: InsightsService,
     @Inject(DOCUMENT) private document: Document
-  ) {}
+  ) {
+    this.landingUrl = this.document?.defaultView?.location?.href || '';
+  }
 
   /**
    * Marca que el usuario ha dado consentimiento para cookies (GDPR)
@@ -50,7 +69,7 @@ export class AnalyticsService {
    * Carga Google Analytics dinámicamente (solo tras consentimiento en EU mode)
    */
   loadGoogleAnalytics(gaId?: string): void {
-    if (this.googleAnalyticsLoaded || !this.document) return;
+    if (this.googleAnalyticsLoaded || !this.document || this.isUntrackedDocument()) return;
 
     const analyticsId = gaId || this.getGoogleAnalyticsId();
     if (!analyticsId) return;
@@ -68,8 +87,8 @@ export class AnalyticsService {
       }
       (window as any).gtag = gtag;
       gtag('js', new Date());
-      gtag('config', analyticsId);
-      
+      gtag('config', analyticsId, this.getReferrerParams());
+
       this.googleAnalyticsLoaded = true;
     };
 
@@ -80,7 +99,7 @@ export class AnalyticsService {
    * Carga Google Ads dinámicamente (para tracking de conversiones)
    */
   loadGoogleAds(): void {
-    if (this.googleAdsLoaded || !this.document) return;
+    if (this.googleAdsLoaded || !this.document || this.isUntrackedDocument()) return;
 
     const adsConfig = this.getGoogleAdsConfig();
     if (!adsConfig) return;
@@ -105,15 +124,53 @@ export class AnalyticsService {
       const gtag = (window as any).gtag;
       
       // Configurar Google Ads
-      gtag('config', adsConfig.primaryId);
+      gtag('config', adsConfig.primaryId, this.getReferrerParams());
       if (adsConfig.secondaryId) {
-        gtag('config', adsConfig.secondaryId);
+        gtag('config', adsConfig.secondaryId, this.getReferrerParams());
       }
 
       this.googleAdsLoaded = true;
     };
 
     this.document.head.appendChild(script);
+  }
+
+  /**
+   * GA y Google Ads no se cargan en un documento abierto en /result/<id> o con parámetros de
+   * integración en la query: el id o el caso irían a Google en la URL de cada evento. Se mira
+   * la URL de entrada y la actual. /result/ se abre siempre como documento aparte
+   * (permalink-page.guards.ts), así que no se llega a ella con GA ya cargado.
+   */
+  private isUntrackedDocument(): boolean {
+    const currentUrl = this.document?.defaultView?.location?.href || '';
+    return this.carriesCaseData(this.landingUrl) || this.carriesCaseData(currentUrl);
+  }
+
+  private carriesCaseData(url: string): boolean {
+    if (!url) return false;
+    try {
+      const parsed = new URL(url);
+      // iframe-params.service.ts también lee los parámetros del fragmento (#medicalText=…)
+      const hashParams = new URLSearchParams(parsed.hash.slice(1));
+      return RESULT_PATH.test(parsed.pathname) ||
+        INTEGRATION_URL_PARAMS.some((key) => parsed.searchParams.has(key) || hashParams.has(key));
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Una pestaña abierta desde un permalink o desde una URL de integración trae esa URL como
+   * referrer: va a Google sin el id y sin esos parámetros.
+   */
+  private getReferrerParams(): { page_referrer?: string } {
+    const referrer = this.document?.referrer || '';
+    if (!this.carriesCaseData(referrer)) return {};
+    const parsed = new URL(referrer);
+    parsed.pathname = parsed.pathname.replace(RESULT_PATH, '/result/:id');
+    INTEGRATION_URL_PARAMS.forEach((key) => parsed.searchParams.delete(key));
+    parsed.hash = '';
+    return { page_referrer: parsed.toString() };
   }
 
   /**
@@ -138,7 +195,7 @@ export class AnalyticsService {
    * Carga Hotjar dinámicamente
    */
   loadHotjar(): void {
-    if (this.hotjarLoaded || !this.document) return;
+    if (this.hotjarLoaded || !this.document || this.isUntrackedDocument()) return;
     
     // Hotjar solo para tenants habilitados en producción
     const tenantsWithHotjar = ['dxgpt-prod', 'dxeugpt', 'dxeugpt-prod'];
@@ -194,9 +251,11 @@ export class AnalyticsService {
   }
 
   /**
-   * Envía un evento a ambos sistemas de analytics (GA4 y Azure Application Insights)
+   * Envía un evento a App Insights y a GA4. A GA4 solo van las propiedades de
+   * GA4_ALLOWED_PARAMS. gaEventName es el nombre para GA4 cuando el de App Insights lleva
+   * datos que no deben ir a Google (diagnóstico, centro…); con null no se manda a GA4.
    */
-  trackEvent(eventName: string, properties?: { [key: string]: any }) {
+  trackEvent(eventName: string, properties?: { [key: string]: any }, gaEventName: string | null = eventName) {
     const enhancedProperties = {
       ...properties,
       tenantId: environment.tenantId,
@@ -207,7 +266,9 @@ export class AnalyticsService {
     this.insightsService.trackEvent(eventName, enhancedProperties);
 
     // Enviar a Google Analytics (si está disponible)
-    this.trackGoogleAnalyticsEvent(eventName, enhancedProperties);
+    if (gaEventName) {
+      this.trackGoogleAnalyticsEvent(gaEventName, enhancedProperties);
+    }
   }
 
   /**
@@ -284,12 +345,19 @@ export class AnalyticsService {
       return;
     }
 
+    const allowedProperties: { [key: string]: any } = {};
+    for (const key of GA4_ALLOWED_PARAMS) {
+      if (properties[key] !== undefined) {
+        allowedProperties[key] = properties[key];
+      }
+    }
+
     try {
       gtag('event', eventName, {
         'event_category': 'Custom',
         'event_label': properties.tenantId,
         'tenant_id': properties.tenantId,
-        ...properties
+        ...allowedProperties
       });
     } catch (error) {
       console.warn('Google Analytics no disponible:', error);
