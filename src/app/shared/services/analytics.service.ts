@@ -28,6 +28,13 @@ const INTEGRATION_URL_PARAMS = [
 // consentimiento. Google Ads también puede dejar _gcl_* en localStorage.
 const ANALYTICS_STORAGE_KEY = /^(_ga|_gid|_gat|_gcl_|_hj)/;
 
+// Pasarela de etiquetas de Google (fragmento de Cloudflare en la zona dxgpt.app, 01/12/2026): el
+// gtag.js de la etiqueta de pago AW-16829919003 se sirve desde /exy7/ del propio dominio y el
+// fragmento reenvía a Google. Solo dxgpt.app pasa por Cloudflare: eu.dxgpt.app va directo a Azure y
+// sigue cargando desde googletagmanager.com. GA4 (conversiones del Grant) no pasa por la pasarela.
+const GOOGLE_TAG_GATEWAY_PATH = '/exy7/';
+const GOOGLE_TAG_GATEWAY_HOSTS = ['dxgpt.app'];
+
 const CONSENT_DENIED = {
   analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
 };
@@ -225,11 +232,28 @@ export class AnalyticsService {
     const adsConfig = this.getGoogleAdsConfig();
     if (!adsConfig) return;
 
+    this.googleAdsPending = true;
+    this.trackingScriptsRequested = true;
+    const host = this.document.location?.hostname ?? '';
+    this.insertGoogleAdsScript(adsConfig, GOOGLE_TAG_GATEWAY_HOSTS.includes(host));
+  }
+
+  private insertGoogleAdsScript(adsConfig: { primaryId: string; secondaryId?: string }, viaGateway: boolean): void {
     // Crear el script de Google Ads
     const script = this.document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${adsConfig.primaryId}`;
-    script.onerror = () => { this.googleAdsPending = false; };
+    script.src = viaGateway
+      ? GOOGLE_TAG_GATEWAY_PATH
+      : `https://www.googletagmanager.com/gtag/js?id=${adsConfig.primaryId}`;
+    script.onerror = () => {
+      script.remove();
+      // Si la pasarela falla, se carga directo desde Google
+      if (viaGateway && this.cookieConsentGiven) {
+        this.insertGoogleAdsScript(adsConfig, false);
+        return;
+      }
+      this.googleAdsPending = false;
+    };
 
     script.onload = () => {
       this.googleAdsPending = false;
@@ -258,8 +282,6 @@ export class AnalyticsService {
       this.googleAdsLoaded = true;
     };
 
-    this.googleAdsPending = true;
-    this.trackingScriptsRequested = true;
     this.document.head.appendChild(script);
   }
 
