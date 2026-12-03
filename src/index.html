@@ -227,8 +227,8 @@
     var isApp = document.URL.indexOf( 'http://' ) === -1 && document.URL.indexOf( 'https://' ) === -1 && location.hostname != "localhost" && location.hostname != "127.0.0.1";
     if (!isApp){
       if (location.hostname != "localhost" && location.hostname != "127.0.0.1" && window.location.protocol == "http:") {
-        var restOfUrl = window.location.href.substr(5);
-        window.location = "https:" + restOfUrl;
+        var secureUrl = "https://" + window.location.host + window.location.pathname + window.location.search + window.location.hash;
+        window.location = secureUrl;
       }
     }
     </script>
