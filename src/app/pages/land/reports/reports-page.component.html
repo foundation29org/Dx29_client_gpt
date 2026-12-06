@@ -1,14 +1,167 @@
-<section class="white" style="padding-bottom: 70px !important;padding-top: 20px !important;">
-  <h1 class="visually-hidden">{{ 'menu.Usage statistics' | translate }}</h1>
-  <div class="col-12 d-flex justify-content-center">
-    <div class="card-body" style="max-width: 1200px;">
-      <div class="row m-0">
-        <div class="col-md-12 justify-content-center align-items-center text-center" style="padding-top: 1.5rem;padding-right: 1.5rem;padding-left: 1.5rem;">
-          <div class="iframe-container">
-            <iframe [title]="'menu.Usage statistics' | translate" src="https://app.powerbi.com/view?r=eyJrIjoiZWZhZWZmYmMtZjQ1OC00ZGY5LTllZDItNGMyNGM4NDMyMDE3IiwidCI6IjE2M2QwMDFhLTQ1OTEtNDIwMC1hMzAwLWI5MDYyZDJlMzFlYyIsImMiOjl9&pageName=ReportSection" frameborder="0" allowFullScreen="true"></iframe>
+<div class="reports-page">
+  <section class="reports-hero">
+    <div class="reports-container">
+      <h1 class="reports-title">{{ 'reports.title' | translate }}</h1>
+      <p class="reports-subtitle">{{ 'reports.subtitle' | translate }}</p>
+      <p class="hero-figure">
+        <span class="hero-value" [attr.title]="heroExact">{{ heroValue }}</span>
+        <span class="hero-label">{{ 'reports.heroLabel' | translate: { from: firstMonthLong, to: lastMonthLong } }}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reports-main">
+    <div class="reports-container">
+      <div class="stat-grid">
+        @if (countriesCount) {
+          <div class="stat-tile">
+            <span class="stat-label">{{ 'reports.countriesLabel' | translate }}</span>
+            <span class="stat-value">{{ countriesCount }}</span>
+            <span class="stat-note">{{ 'reports.countriesNote' | translate }}</span>
+          </div>
+        }
+        <div class="stat-tile">
+          <span class="stat-label">{{ 'reports.lastMonthLabel' | translate }}</span>
+          <span class="stat-value">{{ lastMonthDiagnoses }}</span>
+          <span class="stat-note">{{ lastMonthLong }}</span>
+        </div>
+        @if (rating) {
+          <div class="stat-tile">
+            <span class="stat-label">{{ 'reports.ratingLabel' | translate }}</span>
+            <span class="stat-value">{{ rating }}<span class="stat-unit"> / 5</span></span>
+            @if (positiveVotes) {
+              <span class="stat-note">{{ 'reports.votesNote' | translate: { pct: positiveVotes, votes: votes } }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <article class="report-card">
+        <header class="card-header-text">
+          <h2>{{ 'reports.monthlyTitle' | translate }}</h2>
+          <p>{{ 'reports.monthlySubtitle' | translate: { from: firstMonthLong, to: lastMonthLong } }}</p>
+        </header>
+
+        <div class="chart" #chartBox tabindex="0" role="group"
+             [attr.aria-label]="'reports.chartLabel' | translate: chartLabelParams"
+             (keydown)="onChartKey($event)" (blur)="hover = null">
+          <svg class="chart-svg" [attr.viewBox]="'0 0 ' + width + ' ' + height" [attr.height]="height"
+               aria-hidden="true" (pointermove)="onPointerMove($event)" (pointerleave)="hover = null">
+            @for (tick of yTicks; track tick.label) {
+              <line class="grid" [attr.x1]="margin.left" [attr.x2]="width - margin.right" [attr.y1]="tick.pos" [attr.y2]="tick.pos" />
+              <text class="axis-label" [attr.x]="margin.left - 10" [attr.y]="tick.pos" text-anchor="end" dominant-baseline="middle">{{ tick.label }}</text>
+            }
+            @for (tick of xTicks; track tick.label) {
+              <line class="tick" [attr.x1]="tick.pos" [attr.x2]="tick.pos" [attr.y1]="height - margin.bottom" [attr.y2]="height - margin.bottom + 5" />
+              <text class="axis-label" [attr.x]="tick.pos" [attr.y]="height - 8" text-anchor="middle">{{ tick.label }}</text>
+            }
+            <path class="area" [attr.d]="areaPath" />
+            <path class="line" [attr.d]="linePath" />
+
+            @if (points.length) {
+              <circle class="dot" [attr.cx]="points[peakIndex].x" [attr.cy]="points[peakIndex].y" r="4" />
+              <text class="value-label" [attr.x]="points[peakIndex].x + 10" [attr.y]="points[peakIndex].y + 4">{{ points[peakIndex].value }}</text>
+              <circle class="dot" [attr.cx]="points[lastIndex].x" [attr.cy]="points[lastIndex].y" r="4" />
+              <text class="value-label" [attr.x]="points[lastIndex].x" [attr.y]="points[lastIndex].y - 12" text-anchor="end">{{ points[lastIndex].value }}</text>
+            }
+
+            @if (hover !== null) {
+              <line class="crosshair" [attr.x1]="points[hover].x" [attr.x2]="points[hover].x" [attr.y1]="margin.top" [attr.y2]="height - margin.bottom" />
+              <circle class="dot dot-hover" [attr.cx]="points[hover].x" [attr.cy]="points[hover].y" r="5" />
+            }
+          </svg>
+
+          <div class="chart-tooltip" aria-live="polite" [class.visible]="hover !== null" [class.on-left]="tooltipOnLeft"
+               [style.left.px]="hover !== null ? points[hover].x : 0" [style.top.px]="margin.top">
+            @if (hover !== null) {
+              <strong>{{ points[hover].value }}</strong>
+              <span>{{ points[hover].label }}</span>
+              @if (points[hover].questions) {
+                <span class="tooltip-note">{{ 'reports.includesQuestions' | translate }}</span>
+              }
+            }
           </div>
         </div>
+
+        <details class="data-table">
+          <summary>{{ 'reports.showTable' | translate }}</summary>
+          <table>
+            <thead>
+              <tr><th scope="col">{{ 'reports.month' | translate }}</th><th scope="col">{{ 'reports.diagnoses' | translate }}</th></tr>
+            </thead>
+            <tbody>
+              @for (row of tableRows; track row.month) {
+                <tr><td>{{ row.month }}@if (row.questions) {<span aria-hidden="true">*</span>}</td><td>{{ row.value }}</td></tr>
+              }
+            </tbody>
+          </table>
+          <p class="table-note">* {{ 'reports.includesQuestions' | translate }}</p>
+        </details>
+      </article>
+
+      <div class="two-columns">
+        <article class="report-card">
+          <header class="card-header-text">
+            <h2>{{ 'reports.diseasesTitle' | translate }}</h2>
+            <p>{{ 'reports.topSubtitle' | translate: { from: topFrom, to: topTo } }}</p>
+          </header>
+          <ol class="bar-list">
+            @for (bar of diseaseBars; track bar.label) {
+              <li class="bar-row">
+                <span class="bar-name">{{ bar.label }}</span>
+                <span class="bar-line"><span class="bar" [style.width.%]="bar.pct"></span><span class="bar-value">{{ bar.value }}</span></span>
+              </li>
+            }
+          </ol>
+        </article>
+
+        <article class="report-card">
+          <header class="card-header-text">
+            <h2>{{ 'reports.symptomsTitle' | translate }}</h2>
+            <p>{{ 'reports.topSubtitle' | translate: { from: topFrom, to: topTo } }}</p>
+          </header>
+          <ol class="bar-list">
+            @for (bar of symptomBars; track bar.label) {
+              <li class="bar-row">
+                <span class="bar-name">{{ bar.label }}</span>
+                <span class="bar-line"><span class="bar" [style.width.%]="bar.pct"></span><span class="bar-value">{{ bar.value }}</span></span>
+              </li>
+            }
+          </ol>
+        </article>
       </div>
+
+      @if (countryBars.length) {
+        <article class="report-card">
+          <header class="card-header-text">
+            <h2>{{ 'reports.countriesTitle' | translate }}</h2>
+            <p>{{ 'reports.countriesSubtitle' | translate: { from: countriesFrom, to: countriesTo } }}</p>
+          </header>
+          <ol class="bar-list bar-list-columns">
+            @for (bar of countryBars; track bar.label) {
+              <li class="bar-row">
+                <span class="bar-name">{{ bar.label }}</span>
+                <span class="bar-line"><span class="bar" [style.width.%]="bar.pct"></span><span class="bar-value">{{ bar.value }}</span></span>
+              </li>
+            }
+          </ol>
+        </article>
+      }
+
+      <article class="report-card method-card">
+        <h2>{{ 'reports.methodTitle' | translate }}</h2>
+        <ul>
+          <li>{{ 'reports.methodDiagnoses' | translate }}</li>
+          @if (data.countries?.source === 'server') {
+            <li>{{ 'reports.methodCountriesServer' | translate }}</li>
+          } @else if (data.countries) {
+            <li>{{ 'reports.methodCountriesGa4' | translate }}</li>
+          }
+          <li>{{ 'reports.methodTop' | translate: { from: topFrom, to: topTo } }}</li>
+          <li>{{ 'reports.methodFeedback' | translate }}</li>
+        </ul>
+        <p class="updated">{{ 'reports.updated' | translate: { date: updated } }}</p>
+      </article>
     </div>
+  </section>
 </div>
-</section>

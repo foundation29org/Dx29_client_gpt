@@ -1700,5 +1700,34 @@
       "unreadable-audio": "Die Aufnahme konnte nicht gelesen werden. Bitte erneut versuchen.",
       "incomplete": "Ein Teil der Aufnahme konnte nicht transkribiert werden. Bitte den Text prüfen und den fehlenden Teil erneut diktieren."
     }
+  },
+  "reports": {
+    "title": "DxGPT in Zahlen",
+    "subtitle": "Wie DxGPT genutzt wird – gezählt auf unseren eigenen Servern und jeden Monat aktualisiert.",
+    "heroLabel": "Suchanfragen seit {{from}}",
+    "countriesLabel": "Länder und Gebiete",
+    "countriesNote": "in denen DxGPT genutzt wurde",
+    "lastMonthLabel": "Suchanfragen im letzten Monat",
+    "ratingLabel": "Bewertung der Nutzer",
+    "votesNote": "{{pct}} positive Stimmen ({{votes}} Stimmen)",
+    "monthlyTitle": "Suchanfragen pro Monat",
+    "monthlySubtitle": "{{from}} – {{to}}",
+    "chartLabel": "Liniendiagramm der Suchanfragen pro Monat, {{from}} – {{to}}. Höchstwert: {{peak}} ({{peakMonth}}). Zuletzt: {{last}} ({{lastMonth}}). Mit den Pfeiltasten lässt sich jeder Monat ablesen.",
+    "includesQuestions": "Enthält auch Folgefragen zu einer Krankheit",
+    "showTable": "Daten als Tabelle anzeigen",
+    "month": "Monat",
+    "diagnoses": "Suchanfragen",
+    "diseasesTitle": "Am häufigsten vorgeschlagene Krankheiten",
+    "symptomsTitle": "Häufigste Symptome",
+    "topSubtitle": "Anzahl der Nennungen, {{from}} – {{to}}",
+    "countriesTitle": "Wo DxGPT genutzt wird",
+    "countriesSubtitle": "Anteil der Suchanfragen nach Land, {{from}} – {{to}}",
+    "methodTitle": "So zählen wir",
+    "methodDiagnoses": "Suchanfragen: Jede Ergebnisliste, die DxGPT ausgibt, wird auf unseren Servern gezählt, auch bei „Mehr anzeigen“. Das hängt nicht von Cookies oder Werbeblockern ab. Bis Oktober 2023 enthielt die Zählung auch Folgefragen zu einer Krankheit. Es sind keine Diagnosen: DxGPT ist ein Hilfsmittel, stellt keine Diagnosen und ersetzt nicht das Urteil einer Fachperson.",
+    "methodCountriesServer": "Länder: Der Browser erkennt das Land an seiner Zeitzone, ohne Cookies, und wir schätzen die Verteilung aus einer Zufallsstichprobe der Suchanfragen jedes Monats. Die Zahl der Länder und Gebiete stammt aus Google Analytics.",
+    "methodCountriesGa4": "Die Länder stammen aus Google Analytics, daher wirkt Europa kleiner, als es ist: Dort werden nur Besucher gezählt, die Cookies akzeptieren.",
+    "methodTop": "Krankheiten: wie oft jede in den Ergebnissen von DxGPT vorkam. Symptome: wie oft jedes in den Fallbeschreibungen vorkam. Zeitraum: {{from}} – {{to}}.",
+    "methodFeedback": "Die Bewertung ist die Punktzahl von 1 bis 5 aus dem Feedback-Formular; die Stimmen sind „Daumen hoch“ und „Daumen runter“ bei den Ergebnissen.",
+    "updated": "Aktualisiert am {{date}}"
   }
 }

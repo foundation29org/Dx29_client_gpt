@@ -1700,5 +1700,34 @@
       "unreadable-audio": "No se ha podido leer la grabación. Inténtalo de nuevo.",
       "incomplete": "No se ha podido transcribir una parte de la grabación. Revisa el texto y vuelve a dictar lo que falte."
     }
+  },
+  "reports": {
+    "title": "DxGPT en cifras",
+    "subtitle": "Cómo se usa DxGPT, contado en nuestros propios servidores y actualizado cada mes.",
+    "heroLabel": "búsquedas desde {{from}}",
+    "countriesLabel": "Países y territorios",
+    "countriesNote": "donde se ha usado DxGPT",
+    "lastMonthLabel": "Búsquedas el último mes",
+    "ratingLabel": "Valoración de los usuarios",
+    "votesNote": "{{pct}} de votos positivos ({{votes}} votos)",
+    "monthlyTitle": "Búsquedas por mes",
+    "monthlySubtitle": "{{from}} – {{to}}",
+    "chartLabel": "Gráfico de líneas de las búsquedas por mes, {{from}} – {{to}}. Máximo: {{peak}} ({{peakMonth}}). Último: {{last}} ({{lastMonth}}). Usa las flechas para leer cada mes.",
+    "includesQuestions": "Cuenta también las preguntas sobre una enfermedad",
+    "showTable": "Ver los datos en una tabla",
+    "month": "Mes",
+    "diagnoses": "Búsquedas",
+    "diseasesTitle": "Enfermedades más sugeridas",
+    "symptomsTitle": "Síntomas más frecuentes",
+    "topSubtitle": "Número de apariciones, {{from}} – {{to}}",
+    "countriesTitle": "Dónde se usa DxGPT",
+    "countriesSubtitle": "Parte de las búsquedas por país, {{from}} – {{to}}",
+    "methodTitle": "Cómo contamos",
+    "methodDiagnoses": "Búsquedas: contamos en nuestros servidores cada lista de resultados que devuelve DxGPT, también las de «ver más». No depende de cookies ni de bloqueadores. Hasta octubre de 2023 el recuento incluía también las preguntas sobre una enfermedad. No son diagnósticos: DxGPT es una herramienta de apoyo, no ofrece diagnósticos ni sustituye el juicio de un profesional.",
+    "methodCountriesServer": "Países: el navegador detecta el país por su zona horaria, sin cookies, y lo estimamos con una muestra aleatoria de las búsquedas de cada mes. El número de países y territorios sale de Google Analytics.",
+    "methodCountriesGa4": "Los países salen de Google Analytics, así que Europa parece más pequeña de lo que es: allí solo se cuenta a quien acepta las cookies.",
+    "methodTop": "Enfermedades: cuántas veces aparece cada una en los resultados de DxGPT. Síntomas: cuántas veces aparece cada uno en las descripciones de los casos. Periodo: {{from}} – {{to}}.",
+    "methodFeedback": "La valoración es la puntuación de 1 a 5 del formulario de opinión; los votos son los pulgares arriba y abajo de los resultados.",
+    "updated": "Actualizado el {{date}}"
   }
 }

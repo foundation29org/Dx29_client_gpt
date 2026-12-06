@@ -1700,5 +1700,34 @@
       "unreadable-audio": "No s'ha pogut llegir la gravació. Torna-ho a provar.",
       "incomplete": "No s'ha pogut transcriure una part de la gravació. Revisa el text i torna a dictar el que falti."
     }
+  },
+  "reports": {
+    "title": "DxGPT en xifres",
+    "subtitle": "Com s’utilitza DxGPT, comptat als nostres propis servidors i actualitzat cada mes.",
+    "heroLabel": "cerques ({{from}} – {{to}})",
+    "countriesLabel": "Països i territoris",
+    "countriesNote": "on s'ha fet servir DxGPT",
+    "lastMonthLabel": "Cerques l’últim mes",
+    "ratingLabel": "Valoració dels usuaris",
+    "votesNote": "{{pct}} de vots positius ({{votes}} vots)",
+    "monthlyTitle": "Cerques per mes",
+    "monthlySubtitle": "{{from}} – {{to}}",
+    "chartLabel": "Gràfic de línies de les cerques per mes, {{from}} – {{to}}. Màxim: {{peak}} ({{peakMonth}}). Últim: {{last}} ({{lastMonth}}). Fes servir les fletxes per llegir cada mes.",
+    "includesQuestions": "Compta també les preguntes sobre una malaltia",
+    "showTable": "Mostra les dades en una taula",
+    "month": "Mes",
+    "diagnoses": "Cerques",
+    "diseasesTitle": "Malalties més suggerides",
+    "symptomsTitle": "Símptomes més freqüents",
+    "topSubtitle": "Nombre d’aparicions, {{from}} – {{to}}",
+    "countriesTitle": "On s’utilitza DxGPT",
+    "countriesSubtitle": "Part de les cerques per país, {{from}} – {{to}}",
+    "methodTitle": "Com comptem",
+    "methodDiagnoses": "Cerques: comptem als nostres servidors cada llista de resultats que retorna DxGPT, també les de «veure’n més». No depèn de galetes ni de bloquejadors. Fins a l’octubre del 2023 el recompte incloïa també les preguntes sobre una malaltia. No són diagnòstics: DxGPT és una eina de suport, no ofereix diagnòstics ni substitueix el criteri d’un professional.",
+    "methodCountriesServer": "Països: el navegador detecta el país per la seva zona horària, sense galetes, i l’estimem amb una mostra aleatòria de les cerques de cada mes. El nombre de països i territoris surt de Google Analytics.",
+    "methodCountriesGa4": "Els països surten de Google Analytics, així que Europa sembla més petita del que és: allà només es compta qui accepta les galetes.",
+    "methodTop": "Malalties: quantes vegades apareix cadascuna als resultats de DxGPT. Símptomes: quantes vegades apareix cadascun a les descripcions dels casos. Període: {{from}} – {{to}}.",
+    "methodFeedback": "La valoració és la puntuació d’1 a 5 del formulari d’opinió; els vots són els polzes amunt i avall dels resultats.",
+    "updated": "Actualitzat: {{date}}"
   }
 }
