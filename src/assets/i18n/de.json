@@ -1700,5 +1700,34 @@
       "unreadable-audio": "Die Aufnahme konnte nicht gelesen werden. Bitte erneut versuchen.",
       "incomplete": "Ein Teil der Aufnahme konnte nicht transkribiert werden. Bitte den Text prüfen und den fehlenden Teil erneut diktieren."
     }
+  },
+  "reports": {
+    "title": "DxGPT in Zahlen",
+    "subtitle": "Wie DxGPT genutzt wird – jeden Monat aktualisiert.",
+    "heroLabel": "Suchanfragen seit {{from}}",
+    "countriesLabel": "Länder und Gebiete",
+    "countriesNote": "in denen DxGPT genutzt wurde",
+    "lastMonthLabel": "Suchanfragen im letzten Monat",
+    "ratingLabel": "Bewertung der Nutzer",
+    "votesNote": "{{pct}} positive Stimmen ({{votes}} Stimmen)",
+    "monthlyTitle": "Suchanfragen pro Monat",
+    "monthlySubtitle": "{{from}} – {{to}}",
+    "chartLabel": "Liniendiagramm der Suchanfragen pro Monat, {{from}} – {{to}}. Höchstwert: {{peak}} ({{peakMonth}}). Zuletzt: {{last}} ({{lastMonth}}). Mit den Pfeiltasten lässt sich jeder Monat ablesen.",
+    "includesQuestions": "Enthält auch Folgefragen zu einer Krankheit",
+    "showTable": "Daten als Tabelle anzeigen",
+    "month": "Monat",
+    "diagnoses": "Suchanfragen",
+    "diseasesTitle": "Am häufigsten vorgeschlagene Krankheiten",
+    "symptomsTitle": "Häufigste Symptome",
+    "topSubtitle": "Anzahl der Nennungen, {{from}} – {{to}}",
+    "countriesTitle": "Wo DxGPT genutzt wird",
+    "countriesSubtitle": "Anteil der Suchanfragen nach Land, {{from}} – {{to}}",
+    "mapSubtitle": "Nutzung nach Land seit {{from}}",
+    "mapLabel": "Weltkarte der {{count}} Länder und Gebiete, in denen DxGPT genutzt wurde; je dunkler, desto mehr Nutzung.",
+    "mapLess": "Weniger Nutzung",
+    "mapMore": "Mehr Nutzung",
+    "mapNoData": "Keine Daten",
+    "disclaimer": "DxGPT ist ein Hilfsmittel: Es stellt keine Diagnosen und ersetzt nicht das Urteil einer Fachperson.",
+    "updated": "Aktualisiert am {{date}}"
   }
 }
