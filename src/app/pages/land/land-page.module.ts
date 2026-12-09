@@ -5,6 +5,7 @@ import { LandPageRoutingModule } from "./land-page-routing.module";
 import { TranslateModule } from '@ngx-translate/core';
 
 import { ReportsPageComponent } from "./reports/reports-page.component";
+import { ReportsWorldMapComponent } from "./reports/reports-world-map.component";
 import { UndiagnosedPageComponent } from "./undiagnosed/undiagnosed-page.component";
 import { MedicalInfoModalComponent } from "./medical-info-modal/medical-info-modal.component";
 import { MedicalAnswerViewComponent } from "./medical-info-modal/medical-answer-view.component";
@@ -53,6 +54,7 @@ import { CountryContextComponent } from 'app/shared/components/country-context/c
     ],
     declarations: [
         ReportsPageComponent,
+        ReportsWorldMapComponent,
         UndiagnosedPageComponent,
         MedicalInfoModalComponent,
         MedicalAnswerViewComponent,

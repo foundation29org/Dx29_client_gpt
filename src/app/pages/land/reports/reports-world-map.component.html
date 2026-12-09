@@ -1,0 +1,49 @@
+<div class="map-frame" #frame role="img" [attr.aria-label]="label"
+     (pointermove)="onPointer($event, frame)" (pointerdown)="onPointer($event, frame)" (pointerleave)="onLeave($event)">
+  @if (map) {
+    <svg class="map-svg" [attr.viewBox]="'0 0 ' + map.width + ' ' + map.height" aria-hidden="true" focusable="false">
+      <path class="sphere" [attr.d]="map.outline" />
+      @for (s of shapes; track $index) {
+        <path [attr.class]="'country lvl-' + s.level" [attr.d]="s.d" [attr.data-c]="s.c" />
+      }
+      @for (dot of dots; track $index) {
+        <circle [attr.class]="'dot lvl-' + dot.level" [attr.cx]="dot.x" [attr.cy]="dot.y" r="2.6" />
+      }
+      @for (s of activeShapes; track $index) {
+        <path class="active-outline" [attr.d]="s.d" />
+      }
+      @for (dot of activeDots; track $index) {
+        <circle class="active-outline" [attr.cx]="dot.x" [attr.cy]="dot.y" r="4.5" />
+      }
+      <!-- Zona de toque más grande que el punto de los países pequeños -->
+      @for (dot of dots; track $index) {
+        <circle class="dot-hit" [attr.cx]="dot.x" [attr.cy]="dot.y" r="7" [attr.data-c]="dot.c" />
+      }
+    </svg>
+  }
+
+  <div class="map-tooltip" aria-hidden="true" [class.visible]="tip" [class.on-left]="tip?.left" [class.above]="tip?.above"
+       [style.left.px]="tip?.x ?? 0" [style.top.px]="tip?.y ?? 0">
+    @if (tip) {
+      <strong>{{ tip.name }}</strong>
+      @if (!tip.level) {
+        <span>{{ 'reports.mapNoData' | translate }}</span>
+      }
+    }
+  </div>
+</div>
+
+<div class="map-legend">
+  <div class="legend-scale">
+    <ol class="legend-steps" aria-hidden="true">
+      @for (step of steps; track step) {
+        <li [attr.class]="'legend-swatch lvl-' + step"></li>
+      }
+    </ol>
+    <span class="legend-ends"><span>{{ 'reports.mapLess' | translate }}</span><span>{{ 'reports.mapMore' | translate }}</span></span>
+  </div>
+  <span class="legend-nodata">
+    <span class="legend-swatch lvl-0"></span>
+    <span>{{ 'reports.mapNoData' | translate }}</span>
+  </span>
+</div>
