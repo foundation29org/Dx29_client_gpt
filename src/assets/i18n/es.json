@@ -1703,7 +1703,7 @@
   },
   "reports": {
     "title": "DxGPT en cifras",
-    "subtitle": "Cómo se usa DxGPT, contado en nuestros propios servidores y actualizado cada mes.",
+    "subtitle": "Cómo se usa DxGPT, con datos actualizados cada mes.",
     "heroLabel": "búsquedas desde {{from}}",
     "countriesLabel": "Países y territorios",
     "countriesNote": "donde se ha usado DxGPT",
@@ -1722,12 +1722,12 @@
     "topSubtitle": "Número de apariciones, {{from}} – {{to}}",
     "countriesTitle": "Dónde se usa DxGPT",
     "countriesSubtitle": "Parte de las búsquedas por país, {{from}} – {{to}}",
-    "methodTitle": "Cómo contamos",
-    "methodDiagnoses": "Búsquedas: contamos en nuestros servidores cada lista de resultados que devuelve DxGPT, también las de «ver más». No depende de cookies ni de bloqueadores. Hasta octubre de 2023 el recuento incluía también las preguntas sobre una enfermedad. No son diagnósticos: DxGPT es una herramienta de apoyo, no ofrece diagnósticos ni sustituye el juicio de un profesional.",
-    "methodCountriesServer": "Países: el navegador detecta el país por su zona horaria, sin cookies, y lo estimamos con una muestra aleatoria de las búsquedas de cada mes. El número de países y territorios sale de Google Analytics.",
-    "methodCountriesGa4": "Los países salen de Google Analytics, así que Europa parece más pequeña de lo que es: allí solo se cuenta a quien acepta las cookies.",
-    "methodTop": "Enfermedades: cuántas veces aparece cada una en los resultados de DxGPT. Síntomas: cuántas veces aparece cada uno en las descripciones de los casos. Periodo: {{from}} – {{to}}.",
-    "methodFeedback": "La valoración es la puntuación de 1 a 5 del formulario de opinión; los votos son los pulgares arriba y abajo de los resultados.",
+    "mapSubtitle": "Uso por país desde {{from}}",
+    "mapLabel": "Mapa del mundo con los {{count}} países y territorios donde se ha usado DxGPT; cuanto más oscuro, más uso.",
+    "mapLess": "Menos uso",
+    "mapMore": "Más uso",
+    "mapNoData": "Sin datos",
+    "disclaimer": "DxGPT es una herramienta de apoyo: no ofrece diagnósticos ni sustituye el juicio de un profesional.",
     "updated": "Actualizado el {{date}}"
   }
 }

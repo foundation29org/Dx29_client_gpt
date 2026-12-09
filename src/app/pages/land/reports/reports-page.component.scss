@@ -293,6 +293,13 @@
   color: var(--text-secondary);
 }
 
+// Segundo bloque de una tarjeta (la lista de países, debajo del mapa)
+.card-subheading {
+  margin: 1.75rem 0 1rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
 // Barras horizontales
 .two-columns {
   display: grid;
@@ -348,23 +355,10 @@
   white-space: nowrap;
 }
 
-// Metodología
-.method-card {
-  ul {
-    margin: 0.75rem 0 1rem;
-    padding-left: 1.2rem;
-  }
-
-  li {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin-bottom: 0.4rem;
-  }
-}
-
-.updated {
-  margin: 0;
+// Pie: aviso y fecha de actualización
+.reports-footnote {
+  margin: 0.5rem 0 0;
   font-size: 0.85rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }

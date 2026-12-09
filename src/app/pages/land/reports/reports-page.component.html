@@ -131,37 +131,39 @@
         </article>
       </div>
 
-      @if (countryBars.length) {
+      @if (countryBars.length || hasMap) {
         <article class="report-card">
           <header class="card-header-text">
             <h2>{{ 'reports.countriesTitle' | translate }}</h2>
-            <p>{{ 'reports.countriesSubtitle' | translate: { from: countriesFrom, to: countriesTo } }}</p>
-          </header>
-          <ol class="bar-list bar-list-columns">
-            @for (bar of countryBars; track bar.label) {
-              <li class="bar-row">
-                <span class="bar-name">{{ bar.label }}</span>
-                <span class="bar-line"><span class="bar" [style.width.%]="bar.pct"></span><span class="bar-value">{{ bar.value }}</span></span>
-              </li>
+            @if (hasMap) {
+              <p>{{ 'reports.mapSubtitle' | translate: { from: levelsFrom, to: lastMonthLong } }}</p>
+            } @else {
+              <p>{{ 'reports.countriesSubtitle' | translate: { from: countriesFrom, to: countriesTo } }}</p>
             }
-          </ol>
+          </header>
+
+          @if (hasMap) {
+            <app-reports-world-map [levels]="data.countries?.levels ?? {}" [locale]="locale" [highlight]="mapHighlight"
+                                   [label]="'reports.mapLabel' | translate: { count: countriesCount }"></app-reports-world-map>
+          }
+
+          @if (countryBars.length) {
+            @if (hasMap) {
+              <p class="card-subheading">{{ 'reports.countriesSubtitle' | translate: { from: countriesFrom, to: countriesTo } }}</p>
+            }
+            <ol class="bar-list bar-list-columns">
+              @for (bar of countryBars; track bar.label) {
+                <li class="bar-row" (mouseenter)="mapHighlight = bar.code ?? null" (mouseleave)="mapHighlight = null">
+                  <span class="bar-name">{{ bar.label }}</span>
+                  <span class="bar-line"><span class="bar" [style.width.%]="bar.pct"></span><span class="bar-value">{{ bar.value }}</span></span>
+                </li>
+              }
+            </ol>
+          }
         </article>
       }
 
-      <article class="report-card method-card">
-        <h2>{{ 'reports.methodTitle' | translate }}</h2>
-        <ul>
-          <li>{{ 'reports.methodDiagnoses' | translate }}</li>
-          @if (data.countries?.source === 'server') {
-            <li>{{ 'reports.methodCountriesServer' | translate }}</li>
-          } @else if (data.countries) {
-            <li>{{ 'reports.methodCountriesGa4' | translate }}</li>
-          }
-          <li>{{ 'reports.methodTop' | translate: { from: topFrom, to: topTo } }}</li>
-          <li>{{ 'reports.methodFeedback' | translate }}</li>
-        </ul>
-        <p class="updated">{{ 'reports.updated' | translate: { date: updated } }}</p>
-      </article>
+      <p class="reports-footnote">{{ 'reports.disclaimer' | translate }} {{ 'reports.updated' | translate: { date: updated } }}</p>
     </div>
   </section>
 </div>

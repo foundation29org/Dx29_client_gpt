@@ -1703,7 +1703,7 @@
   },
   "reports": {
     "title": "DxGPT in numbers",
-    "subtitle": "How DxGPT is used, counted on our own servers and updated every month.",
+    "subtitle": "How DxGPT is used, with data updated every month.",
     "heroLabel": "searches since {{from}}",
     "countriesLabel": "Countries and territories",
     "countriesNote": "where DxGPT has been used",
@@ -1722,12 +1722,12 @@
     "topSubtitle": "Number of appearances, {{from}} – {{to}}",
     "countriesTitle": "Where DxGPT is used",
     "countriesSubtitle": "Share of searches by country, {{from}} – {{to}}",
-    "methodTitle": "How we count",
-    "methodDiagnoses": "Searches: every list of results DxGPT returns is counted on our servers, “show more” included. This does not depend on cookies or ad blockers. Until October 2023 the count also included follow-up questions about a disease. They are not diagnoses: DxGPT is a support tool; it does not provide diagnoses or replace professional judgment.",
-    "methodCountriesServer": "Countries: the browser detects the country from its time zone, without cookies, and we estimate the split from a random sample of each month’s searches. The number of countries and territories comes from Google Analytics.",
-    "methodCountriesGa4": "Countries come from Google Analytics, so Europe looks smaller than it is: there, only visitors who accept cookies are counted.",
-    "methodTop": "Diseases: how many times each one appeared in DxGPT’s results. Symptoms: how many times each one appeared in the case descriptions. Period: {{from}} – {{to}}.",
-    "methodFeedback": "The rating is the 1–5 score from the feedback form; the votes are the thumbs up and down on results.",
+    "mapSubtitle": "Use by country since {{from}}",
+    "mapLabel": "World map of the {{count}} countries and territories where DxGPT has been used; the darker the color, the more use.",
+    "mapLess": "Less use",
+    "mapMore": "More use",
+    "mapNoData": "No data",
+    "disclaimer": "DxGPT is a support tool: it does not provide diagnoses or replace professional judgment.",
     "updated": "Updated on {{date}}"
   }
 }

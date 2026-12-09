@@ -53,5 +53,13 @@ export interface ReportsData {
     from: string;
     to: string;
     items: ReportsCountry[];
+    /** Mes desde el que cuentan los niveles del mapa, AAAA-MM. */
+    levelsFrom?: string;
+    /**
+     * Nivel de uso por país (ISO alfa-2) para el mapa, según las búsquedas en GA4 desde levelsFrom:
+     * 1 = de 1 a 99, 2 = 100 o más, 3 = 1.000 o más, 4 = 10.000 o más, 5 = 100.000 o más.
+     * GA4 no ve a todos los usuarios, así que cada nivel es un mínimo.
+     */
+    levels?: Record<string, number>;
   } | null;
 }

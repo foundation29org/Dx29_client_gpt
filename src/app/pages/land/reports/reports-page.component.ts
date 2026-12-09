@@ -22,6 +22,8 @@ interface Bar {
   label: string;
   value: string;
   pct: number;
+  /** Solo en la lista de países: para resaltarlo en el mapa. */
+  code?: string;
 }
 
 /** Ancho máximo de la barra más larga, para dejar sitio al valor en su extremo. */
@@ -77,6 +79,11 @@ export class ReportsPageComponent implements AfterViewInit, OnDestroy {
   diseaseBars: Bar[] = [];
   symptomBars: Bar[] = [];
   countryBars: Bar[] = [];
+
+  // Mapa de países
+  levelsFrom = '';
+  hasMap = false;
+  mapHighlight: string | null = null;
 
   private readonly isBrowser: boolean;
   private resizeObserver?: ResizeObserver;
@@ -201,8 +208,12 @@ export class ReportsPageComponent implements AfterViewInit, OnDestroy {
     this.countryBars = items.map(c => ({
       label: this.countryName(c.code),
       value: pct.format(c.share),
-      pct: (c.share / maxShare) * BAR_MAX_PCT
+      pct: (c.share / maxShare) * BAR_MAX_PCT,
+      code: c.code
     }));
+    // Mapa: solo colores por país, sin cifras
+    this.hasMap = Object.keys(d.countries?.levels ?? {}).length > 0;
+    this.levelsFrom = d.countries?.levelsFrom ? this.month(d.countries.levelsFrom, 'long') : '';
 
     this.tableRows = [...d.monthly].reverse().map(row => ({
       month: this.month(row.m, 'long'),
