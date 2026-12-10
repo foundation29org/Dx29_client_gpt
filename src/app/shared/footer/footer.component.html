@@ -33,11 +33,10 @@
               </button>
               <div class="dropdown-menu" ngbDropdownMenu aria-labelledby="footerDonationDropdown">
                 <a class="dropdown-item" ngbDropdownItem
-                   [href]="brandingService.getDonateLink() || 'https://foundation29.org/donate#widget'"
-                   target="_blank"
-                   rel="noopener noreferrer"
+                   routerLink="/donate"
+                   [queryParams]="{ from: 'footer' }"
                    (click)="trackDonateClick('footer-funds')">
-                  <i class="fas fa-euro-sign me-2" aria-hidden="true"></i>{{ 'menu.DONATE_DROPDOWN_1' | translate }}<span class="visually-hidden"> ({{'a11y.Opens in a new tab' | translate}})</span>
+                  <i class="fas fa-euro-sign me-2" aria-hidden="true"></i>{{ 'menu.DONATE_DROPDOWN_1' | translate }}
                 </a>
                 <button type="button" class="dropdown-item" ngbDropdownItem (click)="openClinicalDataModal()">
                   <i class="fas fa-file-medical me-2" aria-hidden="true"></i>{{ 'menu.DONATE_DROPDOWN_2' | translate }}

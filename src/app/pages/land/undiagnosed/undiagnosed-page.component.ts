@@ -16,6 +16,7 @@ import { FeedbackPageComponent } from 'app/pages/land/feedback/feedback-page.com
 import { UuidService } from 'app/shared/services/uuid.service';
 import { LangService } from 'app/shared/services/lang.service';
 import { BrandingService } from 'app/shared/services/branding.service';
+import { DonatePromptService } from 'app/shared/services/donate-prompt.service';
 import { IframeParamsService, IframeParams } from 'app/shared/services/iframe-params.service';
 import { MedicalInfoModalComponent } from '../medical-info-modal/medical-info-modal.component';
 import { IntentEnrichmentService } from 'app/shared/services/intent-enrichment.service';
@@ -265,8 +266,11 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
     isInIframe: boolean = false;
 
     shouldShowDonate: boolean = false;
+    // Enlace a Colaboración al final de la portada: solo en los tenants que la llevan en el menú
+    showCollaborationLink: boolean = false;
     shouldShowQuestionsPage: boolean = false;
-    donateLink: string = 'https://foundation29.org/donate?amount=25&utm_source=dxgpt#widget';
+    donateLink: string = '/donate?from=results';
+    donateExportLink: string = '/donate?from=export';
 
     get selectedImagesCount(): number {
         return (this.selectedFiles || []).filter(f => f.type && UndiagnosedPageComponent.SUPPORTED_IMAGE_TYPES.includes(f.type)).length;
@@ -508,7 +512,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         this.renderer.appendChild(htmlContainer, warning);
     }
 
-    constructor(private http: HttpClient, public translate: TranslateService, private modalService: NgbModal, private apiDx29ServerService: ApiDx29ServerService, private clipboard: Clipboard, private eventsService: EventsService, public insightsService: InsightsService, private analyticsService: AnalyticsService, private renderer: Renderer2, private route: ActivatedRoute, private router: Router, private uuidService: UuidService, private brandingService: BrandingService, private iframeParamsService: IframeParamsService, private intentEnrichmentService: IntentEnrichmentService, public countryContext: CountryContextService, @Inject(PLATFORM_ID) private platformId: Object) {
+    constructor(private http: HttpClient, public translate: TranslateService, private modalService: NgbModal, private apiDx29ServerService: ApiDx29ServerService, private clipboard: Clipboard, private eventsService: EventsService, public insightsService: InsightsService, private analyticsService: AnalyticsService, private renderer: Renderer2, private route: ActivatedRoute, private router: Router, private uuidService: UuidService, private brandingService: BrandingService, private iframeParamsService: IframeParamsService, private intentEnrichmentService: IntentEnrichmentService, public countryContext: CountryContextService, private donatePromptService: DonatePromptService, @Inject(PLATFORM_ID) private platformId: Object) {
         this.initialize();
     }
 
@@ -632,7 +636,9 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
 
     private updateDonateVisibility(): void {
         this.shouldShowDonate = this.brandingService.shouldShowResultsDonate();
-        this.donateLink = this.brandingService.getDonateLink() || this.donateLink;
+        this.showCollaborationLink = this.brandingService.isDonationTenant();
+        this.donateLink = this.brandingService.getDonateUrl('results') || this.donateLink;
+        this.donateExportLink = this.brandingService.getDonateUrl('export') || this.donateExportLink;
         const config = this.brandingService.getBrandingConfig();
         this.shouldShowQuestionsPage = config?.links?.beta === true;
     }
@@ -2591,6 +2597,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         let msgSuccess = this.translate.instant("land.Results copied to the clipboard");
         this.showSuccess(msgSuccess);
         this.lauchEvent("Copy results");
+        this.donatePromptService.request('copy');
     }
 
     // Nueva funcionalidad para crear permalink
@@ -2633,6 +2640,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                             });
                             this.lauchEvent("Create permalink");
                             this.creatingPermalink = false;
+                            this.donatePromptService.request('share');
                             return;
                         } catch (shareError: any) {
                             // Si el usuario cancela el share, no mostrar error
@@ -2683,6 +2691,8 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             confirmButtonText: this.translate.instant('generics.Close'),
             showCancelButton: false,
             allowOutsideClick: true,
+            // El aviso de donación espera a que se cierre este modal
+            didClose: () => this.donatePromptService.request('share'),
             didOpen: () => {
                 const copyBtn = document.getElementById('copyPermalinkBtn');
                 const input = document.getElementById('permalinkInput') as HTMLInputElement;
@@ -2785,6 +2795,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             position: 'top-end'
         });
         this.lauchEvent("Copy results");
+        this.donatePromptService.request('copy');
     }
 
     /**
@@ -2889,6 +2900,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             );
             this.generatingPDF = false;
             this.lauchEvent('Download results');
+            this.donatePromptService.request('download');
       
           } catch (error) {
             this.generatingPDF = false;
@@ -2935,7 +2947,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                 if (valueVote === 'down' && this.canOfferAdvanced && await this.offerAdvanced('vote_down')) {
                     return;
                 }
-                this.showVoteFeedback(fileNames);
+                this.showVoteFeedback(fileNames, valueVote === 'up');
 
             }, (err) => {
                 if (err.error.message === 'Invalid request format or content') {
@@ -2952,7 +2964,13 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
     }
 
     // Después de votar: la encuesta general la primera vez y, después, solo las gracias
-    private showVoteFeedback(fileNames: string) {
+    // askDonation: tras un voto positivo se pide la donación, cuando ya no hay nada delante
+    private showVoteFeedback(fileNames: string, askDonation: boolean = false) {
+        const requestDonation = () => {
+            if (askDonation) {
+                this.donatePromptService.request('rating');
+            }
+        };
         if (localStorage.getItem('showFeedbackDxGPT') == null || localStorage.getItem('showFeedbackDxGPT') != 'true') {
             let ngbModalOptions: NgbModalOptions = {
                 backdrop: 'static',
@@ -2966,9 +2984,11 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             this.modalReference.componentInstance.setModel(this.model);
             this.modalReference.componentInstance.setSelectedFiles(fileNames);
             this.modalReference.componentInstance.setInferredProfile(this.inferredProfile);
+            this.modalReference.result.then(requestDonation, requestDonation);
         } else {
             let msgSuccess = this.translate.instant("land.thanks");
             this.showSuccess(msgSuccess);
+            requestDonation();
         }
     }
 

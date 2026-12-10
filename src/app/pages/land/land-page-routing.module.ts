@@ -11,8 +11,10 @@ import { CollaborationComponent } from "./collaboration/collaboration.component"
 import { Foundation29Component } from "./foundation29/foundation29.component";
 import { IntegrationComponent } from "./integration/integration.component";
 import { BetaPageComponent } from "./beta/beta-page.component";
+import { DonatePageComponent } from "./donate/donate-page.component";
 import { RESULT_SEO, SEO_ROUTES } from "../../shared/seo/seo-routes";
 import { reloadIntoPermalink, reloadOutOfPermalink } from "./permalink-view/permalink-page.guards";
+import { donationTenantOnly } from "./donate/donate-page.guard";
 
 const routes: Routes = [
   {
@@ -56,6 +58,15 @@ const routes: Routes = [
         data: {
           title: 'integration.title',
           ...SEO_ROUTES['/integration']
+        }
+      },
+      {
+        path: 'donate',
+        component: DonatePageComponent,
+        canActivate: [donationTenantOnly],
+        data: {
+          title: 'donate.menu',
+          ...SEO_ROUTES['/donate']
         }
       },
       {

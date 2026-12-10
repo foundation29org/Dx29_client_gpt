@@ -98,7 +98,17 @@
       
       <div class="navbar-container ps-0">
           <div id="navbarSupportedContent2">
-              <ul class="navbar-nav m-r-0">
+              <ul class="navbar-nav m-r-0 navbar-right-items">
+                  <li class="nav-item me-2" *ngIf="showDonateButton">
+                      <a class="donate-nav-btn" [class.donate-nav-btn--active]="isDonatePage"
+                         [class.donate-nav-btn--long]="('donate.menu' | translate)?.length > 8"
+                         routerLink="/donate" [queryParams]="{ from: 'menu' }"
+                         (click)="lauchEvent('Donate click - menu')"
+                         [attr.aria-current]="isDonatePage ? 'page' : null">
+                          <i class="fa fa-heart" aria-hidden="true"></i>
+                          <span>{{'donate.menu' | translate }}</span>
+                      </a>
+                  </li>
                   <li class="nav-item me-2" ngbDropdown display="dynamic" placement="bottom-right">
                       <button type="button" class="position-relative colorlink lang-toggle" id="dropdownLang" ngbDropdownToggle [attr.aria-label]="('a11y.Language' | translate) + ': ' + currentLang">
                           <u>{{currentLang}}</u>

@@ -40,7 +40,7 @@ export class PermalinkViewPageComponent implements OnInit, OnDestroy {
   // Branding
   brandingConfig: BrandingConfig | null = null;
   shouldShowDonate: boolean = false;
-  donateLink: string = 'https://foundation29.org/donate?amount=25&utm_source=dxgpt#widget';
+  donateLink: string = '/donate?from=permalink';
 
   constructor(
     private route: ActivatedRoute,
@@ -336,7 +336,7 @@ export class PermalinkViewPageComponent implements OnInit, OnDestroy {
 
   private updateDonateVisibility(): void {
     this.shouldShowDonate = this.brandingService.shouldShowResultsDonate();
-    this.donateLink = this.brandingService.getDonateLink() || this.donateLink;
+    this.donateLink = this.brandingService.getDonateUrl('permalink') || this.donateLink;
   }
 
   trackDonateClick(): void {

@@ -253,8 +253,16 @@ export class BrandingService {
    * Verifica si debe mostrar el CTA de donaci?n en resultados (solo DxGPT y DxGPT EU)
    */
   shouldShowResultsDonate(): boolean {
+    return this.isDonationTenant() && this.shouldShowDonateLink();
+  }
+
+  /**
+   * Solo DxGPT y DxGPT EU piden donaciones. Se sabe por el tenant, sin esperar a que
+   * cargue la configuración: en el resto (p. ej. SaludGPT) no debe verse ni un instante.
+   */
+  isDonationTenant(): boolean {
     const tenant = this.getCurrentTenant();
-    return (tenant === 'dxgpt' || tenant === 'dxeugpt') && this.shouldShowDonateLink();
+    return tenant === 'dxgpt' || tenant === 'dxeugpt';
   }
 
   /**
@@ -262,6 +270,16 @@ export class BrandingService {
    */
   getDonateLink(): string | null {
     return this.getConfigValue<string>('links.donate');
+  }
+
+  /**
+   * Enlace de donación indicando desde dónde se llega (results, export, permalink...).
+   * Si el enlace es la página interna /donate, añade ?from= para poder medirlo.
+   */
+  getDonateUrl(from: string): string | null {
+    const link = this.getDonateLink();
+    if (!link) return null;
+    return link.startsWith('/') ? `${link}?from=${encodeURIComponent(from)}` : link;
   }
 
   /**

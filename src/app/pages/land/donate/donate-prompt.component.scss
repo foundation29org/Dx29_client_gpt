@@ -1,0 +1,130 @@
+// Por debajo de los modales (1050+) y del aviso de cookies: nunca tapa nada que pida respuesta.
+.donate-prompt {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1040;
+  width: calc(100% - 2rem);
+  max-width: 360px;
+  padding: 1rem 1.1rem 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--accent-color, #B30000);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  color: #253146;
+  animation: donate-prompt-in 0.25s ease-out;
+}
+
+.donate-prompt__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: #f1f5f9;
+    color: #253146;
+  }
+}
+
+.donate-prompt__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0 1.75rem 0.35rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  i {
+    color: var(--accent-color, #B30000);
+  }
+}
+
+.donate-prompt__text {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.donate-prompt__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.donate-prompt__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent-color, #B30000);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    text-decoration: none;
+    filter: brightness(0.9);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #253146;
+    outline-offset: 2px;
+  }
+}
+
+.donate-prompt__later {
+  padding: 0.45rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: #253146;
+    text-decoration: underline;
+  }
+}
+
+@keyframes donate-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-prompt {
+    animation: none;
+  }
+}
+
+// En móvil ocupa el ancho y deja libre la pestaña de cookies de la esquina inferior.
+@media (max-width: 575.98px) {
+  .donate-prompt {
+    right: 0.75rem;
+    bottom: 3.25rem;
+    width: calc(100% - 1.5rem);
+    max-width: none;
+  }
+}

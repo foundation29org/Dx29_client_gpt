@@ -34,12 +34,15 @@ export class NavbarD29Component implements OnDestroy {
   isFaqPage: boolean = false;
   isPrivacyPolicyPage: boolean = false;
   isReportsPage: boolean = false;
+  isDonatePage: boolean = false;
   isBetaPage: boolean = false;
   _startTime: any;
   private subscription: Subscription = new Subscription();
   isMenuExpanded = false;
   headerLogo: string = 'assets/img/logo-Dx29.webp';
   shouldShowDonate: boolean = true;
+  // Botón «Donar»: solo en los tenants con donación, también antes de que cargue la configuración
+  showDonateButton: boolean = false;
   shouldShowBeta: boolean = false;
   
   // Referencia al modal
@@ -64,12 +67,16 @@ export class NavbarD29Component implements OnDestroy {
     private cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
+    // Se sabe por el tenant, sin esperar a la configuración: en DxGPT el botón sale desde el primer
+    // pintado (y en el HTML prerenderizado); en SaludGPT no llega a salir.
+    this.showDonateButton = this.brandingService.isDonationTenant();
     this.loadLanguages();
     this.router.events.pipe(
       filter((event: any) => event instanceof NavigationEnd)
     ).subscribe(
       event => {
         const tempUrl = (event.url).toString();
+        this.isDonatePage = tempUrl.split('?')[0].indexOf('/donate') != -1;
         if (tempUrl.indexOf('/.') != -1 || tempUrl == '/') {
           this.isHomePage = true;
           this.isAboutPage = false;
@@ -396,6 +403,7 @@ export class NavbarD29Component implements OnDestroy {
         if (config) {
           this.headerLogo = config.logos.header;
           this.shouldShowDonate = config.links.donate !== null;
+          this.showDonateButton = this.brandingService.isDonationTenant() && this.shouldShowDonate;
           this.shouldShowBeta = config.links.beta === true;
         }
       })
