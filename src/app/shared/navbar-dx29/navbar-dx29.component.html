@@ -91,6 +91,14 @@
                       <span class="questions-experimental">{{'menu.Exp' | translate }}</span>
                   </a>
               </li>
+              <!-- Donar: solo en las pantallas tan estrechas que el botón de la barra no cabe -->
+              <li class="nav-item me-2 donate-menu-item" *ngIf="showDonateButton"
+                  [class.donate-menu-item--long]="('donate.menu' | translate)?.length > 8">
+                  <a class="nav-link" [ngClass]="(!isDonatePage)?'black':'nav-active'" routerLink="/donate" [queryParams]="{ from: 'menu' }" (click)="lauchEvent('Donate click - menu')" [attr.aria-current]="isDonatePage ? 'page' : null">
+                      <i class="fa fa-heart me-2 nav-link-icon" aria-hidden="true"></i>
+                      <span>{{'donate.menu' | translate }}</span>
+                  </a>
+              </li>
  
           </ul>
         </div>
@@ -99,7 +107,8 @@
       <div class="navbar-container ps-0">
           <div id="navbarSupportedContent2">
               <ul class="navbar-nav m-r-0 navbar-right-items">
-                  <li class="nav-item me-2" *ngIf="showDonateButton">
+                  <li class="nav-item me-2 donate-nav-item" *ngIf="showDonateButton"
+                      [class.donate-nav-item--long]="('donate.menu' | translate)?.length > 8">
                       <a class="donate-nav-btn" [class.donate-nav-btn--active]="isDonatePage"
                          [class.donate-nav-btn--long]="('donate.menu' | translate)?.length > 8"
                          routerLink="/donate" [queryParams]="{ from: 'menu' }"
