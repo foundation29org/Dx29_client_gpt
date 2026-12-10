@@ -581,4 +581,100 @@ i{
   }
 }
 
+/* Botón «Donar» de la cabecera: visible en todos los anchos, junto al idioma */
+.navbar-right-items {
+  flex-direction: row;
+  align-items: center;
+}
 
+.donate-nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-color, #B30000);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+
+  i,
+  span {
+    color: #fff;
+  }
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    text-decoration: none;
+    filter: brightness(0.9);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #253146;
+    outline-offset: 2px;
+  }
+}
+
+.donate-nav-btn--active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent-color, #B30000);
+}
+
+/* En móvil el hueco entre el logo y el idioma es muy justo (unos 74 px a 360 px de ancho):
+   si el botón no cabe, salta a una segunda línea. Por eso ahí va solo el texto, más pequeño. */
+@media (max-width: 575.98px) {
+  .donate-nav-btn {
+    gap: 0;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+
+    i {
+      display: none;
+    }
+  }
+}
+
+/* Solo el corazón; el texto sigue disponible para lectores de pantalla. */
+@mixin donate-nav-icon-only {
+  padding: 0.4rem 0.55rem;
+  font-size: 0.9rem;
+
+  i {
+    display: inline-block;
+  }
+
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* Las etiquetas largas (francés, ruso, ucraniano) no caben por debajo de 400 px. */
+@media (max-width: 399.98px) {
+  .donate-nav-btn--long {
+    @include donate-nav-icon-only;
+  }
+}
+
+/* Por debajo de 360 px no cabe ninguna etiqueta. */
+@media (max-width: 359.98px) {
+  .donate-nav-btn {
+    @include donate-nav-icon-only;
+  }
+}
+
+/* Entre 1200 y 1280 px el menú completo casi llena la fila en esos mismos idiomas. */
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .donate-nav-btn--long {
+    @include donate-nav-icon-only;
+  }
+}

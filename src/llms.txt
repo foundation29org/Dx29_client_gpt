@@ -65,6 +65,7 @@ indexed, or used for training.
 
 - [Foundation29](https://dxgpt.app/foundation29): The nonprofit organization developing DxGPT.
 - [Healthcare collaborations](https://dxgpt.app/collaboration): Partners, sponsors, and healthcare implementations.
+- [Donate](https://dxgpt.app/donate): Support Foundation29 so DxGPT stays free and ad-free.
 - [Integration](https://dxgpt.app/integration): API and deployment options for healthcare organizations.
 - [Foundation29 website](https://www.foundation29.org/): Foundation29 projects and contact information.
 

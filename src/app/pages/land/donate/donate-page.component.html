@@ -1,0 +1,216 @@
+<div class="donate-page">
+
+  <!-- Cabecera: mensaje a la izquierda, caja de donación a la derecha -->
+  <section class="donate-hero">
+    <div class="donate-hero__glow" aria-hidden="true"></div>
+    <div class="donate-wrap donate-hero__grid">
+
+      <div class="donate-copy">
+        <p class="donate-eyebrow">{{ 'donate.eyebrow' | translate }}</p>
+        <h1 class="donate-h1">
+          <span>{{ 'donate.heroLine1' | translate }}</span>
+          <span class="donate-accent">{{ 'donate.heroLine2' | translate }}</span>
+        </h1>
+        <p class="donate-intro">{{ 'donate.heroIntro' | translate: { count: monthlyQueriesFloor } }}</p>
+      </div>
+
+      <div class="donate-box-col">
+        <div #donateBox id="donar" class="donate-box" tabindex="-1">
+
+          <!-- Paso 1: importe y frecuencia -->
+          <ng-container *ngIf="step === 1">
+            <h2 class="donate-box__title">{{ 'donate.boxTitle' | translate }}</h2>
+
+            <div class="donate-seg" role="group" [attr.aria-label]="'donate.taxFrequency' | translate">
+              <button type="button" *ngFor="let p of periods" [attr.aria-pressed]="period === p" (click)="setPeriod(p)">
+                {{ (p === 'once' ? 'donate.taxOnce' : 'donate.taxMonthly') | translate }}
+              </button>
+            </div>
+
+            <div class="donate-amounts" role="group" [attr.aria-label]="'donate.taxAmountLabel' | translate">
+              <button type="button" class="donate-amount" *ngFor="let a of amounts"
+                      [attr.aria-pressed]="!hasCustomAmount && presetAmount === a" (click)="setAmount(a)">{{ formatEuros(a) }}</button>
+            </div>
+
+            <div class="donate-custom" [class.is-active]="hasCustomAmount">
+              <label for="donate-custom-amount">{{ 'donate.customLabel' | translate }}</label>
+              <input id="donate-custom-amount" type="text" inputmode="numeric" autocomplete="off"
+                     [value]="customAmount" (input)="onCustomAmount($event)">
+              <span aria-hidden="true">€</span>
+            </div>
+
+            <div class="donate-summary" aria-live="polite">
+              <div class="donate-row donate-row--impact">
+                <span>{{ (isMonthly ? 'donate.rowImpactYear' : 'donate.rowImpact') | translate }}</span>
+                <strong>≈ {{ formatNumber(queriesPaid) }}</strong>
+              </div>
+
+              <!-- Deducción fiscal: solo para quien tributa en España -->
+              <div class="donate-tax-rows" *ngIf="paysTaxInSpain">
+                <div class="donate-row">
+                  <span>
+                    {{ (isMonthly ? 'donate.taxYouGive' : 'donate.rowGift') | translate }}
+                    <span class="donate-row__sub" *ngIf="isMonthly">{{ 'donate.perMonth' | translate: { amount: formatEuros(amount) } }}</span>
+                  </span>
+                  <strong>{{ formatEuros(yearly) }}</strong>
+                </div>
+                <div class="donate-row donate-row--refund">
+                  <span>
+                    {{ 'donate.taxBack' | translate }}
+                    <button type="button" class="donate-how" [attr.aria-expanded]="showTaxDetails" aria-controls="donate-tax-details"
+                            (click)="toggleTaxDetails()">{{ 'donate.taxDetailsSummary' | translate }}</button>
+                  </span>
+                  <strong>−{{ formatEuros(deduction) }}</strong>
+                </div>
+                <p id="donate-tax-details" class="donate-tax-details" *ngIf="showTaxDetails">{{ 'donate.taxDetails' | translate }}</p>
+                <div class="donate-row donate-row--cost">
+                  <span>
+                    {{ 'donate.taxCost' | translate }}
+                    <span class="donate-row__sub" *ngIf="isMonthly">{{ 'donate.perMonth' | translate: { amount: formatEuros(realCostPerMonth) } }}</span>
+                  </span>
+                  <strong>{{ formatEuros(realCost) }}</strong>
+                </div>
+              </div>
+
+              <label class="donate-tax-toggle">
+                <input type="checkbox" [checked]="paysTaxInSpain" (change)="paysTaxInSpain = $any($event.target).checked">
+                <span>{{ 'donate.taxToggle' | translate }}</span>
+              </label>
+            </div>
+
+            <button type="button" class="donate-cta" (click)="startDonation()">
+              {{ (isMonthly ? 'donate.ctaMonthly' : 'donate.ctaOnce') | translate: { amount: formatEuros(amount) } }}
+            </button>
+
+            <p class="donate-secure">
+              <span>{{ 'donate.secureShort' | translate }}</span>
+              <span>{{ 'donate.anyCountry' | translate }}</span>
+              <span *ngIf="isMonthly">{{ 'donate.cancelAnytime' | translate }}</span>
+            </p>
+          </ng-container>
+
+          <!-- Paso 2: formulario de Donorbox con el importe ya puesto -->
+          <ng-container *ngIf="step === 2">
+            <div class="donate-step2__head">
+              <h2 class="donate-step2__title">
+                {{ (isMonthly ? 'donate.step2TitleMonthly' : 'donate.step2Title') | translate: { amount: formatEuros(amount) } }}
+              </h2>
+              <button type="button" class="donate-back" (click)="backToAmount()">← {{ 'donate.change' | translate }}</button>
+            </div>
+            <p class="donate-step2__hint">{{ 'donate.step2Next' | translate }}</p>
+            <iframe *ngIf="donorboxEmbedUrl" class="donate-iframe" name="donorbox" [src]="donorboxEmbedUrl"
+                    [title]="'donate.iframeTitle' | translate" allow="payment" frameborder="0" scrolling="auto"></iframe>
+            <p class="donate-note">
+              <i class="fa fa-lock me-1" aria-hidden="true"></i>{{ 'donate.formSecure' | translate }}
+            </p>
+            <p class="donate-note">
+              {{ 'donate.formFallback' | translate }}
+              <a [href]="donorboxPageUrl" target="_blank" rel="noopener noreferrer" (click)="trackFallbackClick()">
+                {{ 'donate.formFallbackLink' | translate }}
+                <span class="visually-hidden">({{ 'a11y.Opens in a new tab' | translate }})</span>
+              </a>
+            </p>
+          </ng-container>
+
+        </div>
+      </div>
+
+      <ul class="donate-points">
+        <li>{{ 'donate.point1' | translate }}</li>
+        <li>{{ 'donate.point2' | translate }}</li>
+        <li *ngIf="paysTaxInSpain">{{ 'donate.point3' | translate }}</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- Cifras de uso (las de /reports) -->
+  <section class="donate-stats">
+    <div class="donate-wrap">
+      <dl class="donate-stats__grid">
+        <div class="donate-stat">
+          <dt>{{ 'donate.statQueries' | translate }}</dt>
+          <dd>{{ totalQueries }}</dd>
+        </div>
+        <div class="donate-stat" *ngIf="countries">
+          <dt>{{ 'donate.statCountries' | translate }}</dt>
+          <dd>{{ countries }}</dd>
+        </div>
+        <div class="donate-stat">
+          <dt>{{ 'donate.statLastMonth' | translate }}</dt>
+          <dd>{{ lastMonthQueries }}</dd>
+        </div>
+        <div class="donate-stat">
+          <dt>{{ 'donate.statFree' | translate }}</dt>
+          <dd>{{ formatEuros(0) }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- A dónde va el dinero -->
+  <section class="donate-section">
+    <div class="donate-wrap">
+      <p class="donate-eyebrow">{{ 'donate.whereTitle' | translate }}</p>
+      <h2 class="donate-h2">{{ 'donate.whereHeading' | translate }}</h2>
+      <ol class="donate-cards">
+        <li class="donate-card">
+          <span class="donate-card__n" aria-hidden="true">1</span>
+          <h3>{{ 'donate.where1Title' | translate }}</h3>
+          <p>{{ 'donate.where1Text' | translate }}</p>
+        </li>
+        <li class="donate-card">
+          <span class="donate-card__n" aria-hidden="true">2</span>
+          <h3>{{ 'donate.where2Title' | translate }}</h3>
+          <p>{{ 'donate.where2Text' | translate }}</p>
+        </li>
+        <li class="donate-card">
+          <span class="donate-card__n" aria-hidden="true">3</span>
+          <h3>{{ 'donate.where3Title' | translate }}</h3>
+          <p>{{ 'donate.where3Text' | translate }}</p>
+        </li>
+      </ol>
+      <a class="donate-link" routerLink="/reports">{{ 'donate.statsLink' | translate }} <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <!-- Preguntas rápidas -->
+  <section class="donate-section donate-section--alt">
+    <div class="donate-wrap donate-wrap--narrow donate-faq">
+      <p class="donate-eyebrow">{{ 'donate.faqEyebrow' | translate }}</p>
+      <h2 class="donate-h2">{{ 'donate.faqTitle' | translate }}</h2>
+      <details>
+        <summary>{{ 'donate.faqSafeQ' | translate }}</summary>
+        <p>{{ 'donate.formSecure' | translate }}</p>
+      </details>
+      <details>
+        <summary>{{ 'donate.faqCancelQ' | translate }}</summary>
+        <p [innerHTML]="'donate.faqCancelA' | translate: { email: supportEmailLink }"></p>
+      </details>
+      <details>
+        <summary>{{ 'donate.faqAbroadQ' | translate }}</summary>
+        <p>{{ 'donate.faqAbroadA' | translate }}</p>
+      </details>
+      <details>
+        <summary>{{ 'donate.faqWhoQ' | translate }}</summary>
+        <p>{{ 'donate.faqWhoA' | translate }}</p>
+      </details>
+      <details>
+        <summary>{{ 'donate.companiesTitle' | translate }}</summary>
+        <p>
+          {{ 'donate.companiesText' | translate }}
+          <a routerLink="/collaboration" fragment="collaborate">{{ 'donate.companiesLink' | translate }}</a>
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="donate-final">
+    <div class="donate-wrap donate-final__inner">
+      <p class="donate-final__text">{{ 'donate.finalText' | translate: { amount: formatEuros(finalAmount), count: formatNumber(finalQueries) } }}</p>
+      <button type="button" class="donate-final__cta" (click)="goToBox()">{{ 'donate.finalCta' | translate }}</button>
+    </div>
+  </section>
+
+</div>

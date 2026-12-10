@@ -1,0 +1,766 @@
+// Página de donación: fondo oscuro con la caja de donar en blanco, como la de foundation29.org.
+$page: #14171d;
+$page-alt: #1b1f28;
+$ink: #f5f4f1;
+$line: rgba(255, 255, 255, 0.09);
+// Rojos legibles sobre fondo oscuro: el rojo de marca (#B30000) no llega al contraste mínimo ahí.
+$red-bright: #ec3a34;
+$red-soft: #ff7a75;
+$red: var(--accent-color, #B30000);
+
+$box-ink: #141416;
+$box-muted: #55534e;
+$box-line: #dedbd4;
+$box-soft: #f5f4f1;
+$green: #0f7a55;
+
+.donate-page {
+  background: $page;
+  color: $ink;
+}
+
+.donate-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.donate-wrap--narrow {
+  max-width: 50rem;
+}
+
+// Cabecera
+.donate-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 3.5rem;
+}
+
+.donate-hero__glow {
+  position: absolute;
+  top: -320px;
+  left: -220px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 20, 16, 0.42) 0%, rgba(0, 0, 0, 0) 65%);
+  pointer-events: none;
+}
+
+.donate-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "box" "points";
+  gap: 1.75rem;
+}
+
+.donate-copy {
+  grid-area: copy;
+}
+
+.donate-box-col {
+  grid-area: box;
+  min-width: 0;
+}
+
+.donate-points {
+  grid-area: points;
+}
+
+@media (min-width: 992px) {
+  .donate-hero {
+    padding: 4.5rem 0 4.5rem;
+  }
+
+  .donate-hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas: "copy box" "points box";
+    column-gap: 4rem;
+  }
+
+  .donate-copy {
+    align-self: end;
+  }
+
+  .donate-points {
+    align-self: start;
+  }
+}
+
+.donate-eyebrow {
+  margin: 0 0 1rem;
+  color: $red-soft;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.donate-h1 {
+  margin: 0 0 1.25rem;
+  color: $ink;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+
+  span {
+    display: block;
+  }
+}
+
+.donate-accent {
+  color: $red-bright;
+}
+
+.donate-intro {
+  max-width: 34rem;
+  margin: 0;
+  color: rgba(245, 244, 241, 0.82);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.7;
+}
+
+.donate-points {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: $ink;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    &::before {
+      content: "✓";
+      flex: none;
+      color: $red-soft;
+      font-weight: 900;
+    }
+  }
+}
+
+// Caja de donación
+.donate-box {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: $box-ink;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: 5.5rem;
+
+  &:focus {
+    outline: none;
+  }
+
+  @media (min-width: 576px) {
+    padding: 2rem;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(179, 0, 0, 0.55);
+    outline-offset: 2px;
+  }
+}
+
+.donate-box__title {
+  margin: 0 0 1rem;
+  color: $box-ink;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.donate-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 0.85rem;
+  padding: 4px;
+  border-radius: 0.8rem;
+  background: #efede8;
+
+  button {
+    min-height: 44px;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: none;
+    color: $box-muted;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  button[aria-pressed="true"] {
+    background: #fff;
+    color: $box-ink;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.donate-amount {
+  min-height: 62px;
+  padding: 0.25rem;
+  border: 2px solid $box-line;
+  border-radius: 0.85rem;
+  background: #fff;
+  color: $box-ink;
+  font-size: 1.3rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: $box-ink;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: $red;
+    background: $red;
+    color: #fff;
+  }
+}
+
+.donate-custom {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+  border: 2px solid $box-line;
+  border-radius: 0.85rem;
+
+  &.is-active {
+    border-color: $red;
+  }
+
+  &:focus-within {
+    border-color: $red;
+    box-shadow: 0 0 0 3px rgba(179, 0, 0, 0.22);
+  }
+
+  label {
+    margin: 0;
+    color: $box-muted;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    outline: none;
+    background: none;
+    color: $box-ink;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: right;
+  }
+
+  > span {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+}
+
+.donate-summary {
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem 0.5rem;
+  border-radius: 0.85rem;
+  background: $box-soft;
+}
+
+.donate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.25rem 0;
+  color: $box-muted;
+  font-size: 0.95rem;
+
+  strong {
+    flex: none;
+    color: $box-ink;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+.donate-row__sub {
+  display: block;
+  color: $box-muted;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.donate-row--impact {
+  align-items: center;
+  color: $box-ink;
+  font-weight: 700;
+
+  strong {
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+.donate-tax-rows {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid $box-line;
+}
+
+.donate-row--refund strong {
+  color: $green;
+}
+
+.donate-row--cost {
+  align-items: center;
+  margin-top: 0.4rem;
+  color: $box-ink;
+  font-size: 1rem;
+  font-weight: 700;
+
+  strong {
+    color: $red;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+.donate-how {
+  display: block;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: $red;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.donate-tax-details {
+  margin: 0.25rem 0 0.5rem;
+  color: $box-muted;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.donate-tax-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0.6rem 0 0;
+  border-top: 1px solid $box-line;
+  color: $box-ink;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #B30000;
+  }
+}
+
+.donate-cta {
+  width: 100%;
+  min-height: 58px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: $red;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+}
+
+.donate-secure {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0.85rem 0 0;
+  color: $box-ink;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  span::before {
+    content: "✓";
+    margin-right: 0.35rem;
+    color: $green;
+  }
+}
+
+.donate-note {
+  margin: 0.6rem 0 0;
+  color: $box-muted;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  text-align: center;
+
+  a {
+    color: #B30000;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+// Paso 2
+.donate-step2__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.donate-step2__title {
+  margin: 0;
+  color: $box-ink;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.donate-back {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #B30000;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.donate-step2__hint {
+  margin: 0 0 0.75rem;
+  color: $box-muted;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.donate-iframe {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  min-width: 250px;
+  height: 900px;
+  max-height: none;
+  margin: 0 auto;
+  border: 0;
+}
+
+// Cifras
+.donate-stats {
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+}
+
+.donate-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.donate-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 1.5rem 0.5rem 1.5rem 0;
+
+  dd {
+    margin: 0;
+    color: $ink;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  dt {
+    margin-top: 0.45rem;
+    color: rgba(245, 244, 241, 0.68);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+// Secciones
+.donate-section {
+  padding: 4rem 0;
+}
+
+.donate-section--alt {
+  background: $page-alt;
+}
+
+.donate-h2 {
+  max-width: 22ch;
+  margin: 0 0 2rem;
+  color: $ink;
+  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.donate-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.donate-card {
+  padding: 1.75rem;
+  border: 1px solid $line;
+  border-radius: 1rem;
+  background: $page-alt;
+
+  h3 {
+    margin: 0 0 0.4rem;
+    color: $ink;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(245, 244, 241, 0.74);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
+
+.donate-card__n {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: rgba(236, 58, 52, 0.18);
+  color: $red-soft;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.donate-link {
+  color: $ink;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $red-soft;
+  }
+}
+
+// Preguntas rápidas
+.donate-faq {
+  details {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.75rem 0;
+    color: $ink;
+    font-size: 1.05rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      flex: none;
+      color: $red-soft;
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(255, 122, 117, 0.85);
+      outline-offset: 3px;
+    }
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details p {
+    max-width: 44rem;
+    margin: 0;
+    padding: 0 0 1.1rem;
+    color: rgba(245, 244, 241, 0.76);
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  // El correo llega dentro de la frase traducida (innerHTML), fuera del alcance de los estilos del componente
+  details p a,
+  details p ::ng-deep a {
+    color: $ink;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// Cierre
+.donate-final {
+  padding: 3rem 0;
+  border-top: 1px solid $line;
+}
+
+.donate-final__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.donate-final__text {
+  margin: 0;
+  color: $ink;
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.donate-final__cta {
+  min-height: 52px;
+  padding: 0.5rem 2rem;
+  border: 0;
+  border-radius: 9999px;
+  background: $red;
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(255, 122, 117, 0.85);
+    outline-offset: 3px;
+  }
+}
+
+// Pantallas muy estrechas: menos margen y las cifras bajan de línea si no caben
+@media (max-width: 399.98px) {
+  .donate-wrap {
+    padding: 0 1rem;
+  }
+
+  .donate-box {
+    padding: 1.1rem;
+  }
+
+  .donate-summary {
+    padding: 0.85rem 0.85rem 0.4rem;
+  }
+
+  .donate-row {
+    flex-wrap: wrap;
+    gap: 0.1rem 0.75rem;
+
+    strong {
+      margin-left: auto;
+    }
+  }
+
+  .donate-row--impact strong {
+    font-size: 1.45rem;
+  }
+
+  .donate-row--cost strong {
+    font-size: 1.6rem;
+  }
+
+  .donate-amount {
+    font-size: 1.1rem;
+  }
+
+  .donate-stat dd {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-cta,
+  .donate-final__cta,
+  .donate-amount {
+    transition: none;
+  }
+}

@@ -13,6 +13,10 @@
       "rewrite": "/collaboration/index.html"
     },
     {
+      "route": "/donate",
+      "rewrite": "/donate/index.html"
+    },
+    {
       "route": "/integration",
       "rewrite": "/integration/index.html"
     },

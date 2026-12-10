@@ -313,10 +313,9 @@
                 <p>{{'collaboration.opportunities.donations.details1' | translate }}</p>
                 <p>{{'collaboration.opportunities.donations.details2' | translate }}</p>
                 <div class="donation-buttons">
-                  <a href="https://foundation29.org/donate?amount=25&utm_source=dxgpt#widget" target="_blank" rel="noopener noreferrer" class="btn-donate-direct">
+                  <a *ngIf="brandingService.isDonationTenant()" routerLink="/donate" [queryParams]="{ from: 'collaboration' }" class="btn-donate-direct">
                     <i class="fas fa-heart" aria-hidden="true"></i>
                     {{'collaboration.opportunities.donations.donateButton' | translate }}
-                    <span class="visually-hidden">({{'a11y.Opens in a new tab' | translate}})</span>
                   </a>
                   <button type="button" class="btn-contact-opportunity" (click)="openContactModal()">
                     <i class="fas fa-piggy-bank" aria-hidden="true"></i>

@@ -546,7 +546,7 @@
               <a routerLink="/faq">FAQs</a>
               <a routerLink="/aboutus">{{'menu.About us' | translate}}</a>
               <a routerLink="/privacy-policy">{{'menu.Privacy' | translate}}</a>
-              <a routerLink="/collaboration">{{'menu.Collaboration' | translate}}</a>
+              <a *ngIf="showCollaborationLink" routerLink="/collaboration">{{'menu.Collaboration' | translate}}</a>
             </nav>
           </div>
         </div>
@@ -930,7 +930,7 @@
       <p class="export-support__text">
         {{ 'land.supportDxGPT.exportMessage' | translate }}
         <a class="export-support__link"
-           [href]="donateLink"
+           [href]="donateExportLink"
            target="_blank"
            rel="noopener noreferrer"
            (click)="trackDonateClick('export')">
@@ -946,3 +946,6 @@
     </button>
   </div>
 </ng-template>
+
+<!-- Aviso de donación tras valorar, descargar, compartir o copiar un resultado -->
+<app-donate-prompt></app-donate-prompt>

@@ -1,0 +1,19 @@
+<aside class="donate-prompt" *ngIf="trigger" role="status" aria-live="polite"
+       (mouseenter)="stopAutoHide()" (mouseleave)="startAutoHide()"
+       (focusin)="stopAutoHide()" (focusout)="startAutoHide()">
+  <button type="button" class="donate-prompt__close" (click)="dismiss()" [attr.aria-label]="'generics.Close' | translate">
+    <i class="fa fa-times" aria-hidden="true"></i>
+  </button>
+  <p class="donate-prompt__title">
+    <i class="fa fa-heart" aria-hidden="true"></i>
+    <span>{{ 'donate.promptTitle' | translate }}</span>
+  </p>
+  <p class="donate-prompt__text">{{ 'donate.promptText' | translate }}</p>
+  <div class="donate-prompt__actions">
+    <a class="donate-prompt__btn" [href]="donateUrl" target="_blank" rel="noopener noreferrer" (click)="accept()">
+      {{ 'donate.menu' | translate }}
+      <span class="visually-hidden">({{ 'a11y.Opens in a new tab' | translate }})</span>
+    </a>
+    <button type="button" class="donate-prompt__later" (click)="dismiss()">{{ 'donate.promptDismiss' | translate }}</button>
+  </div>
+</aside>

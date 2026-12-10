@@ -28,6 +28,11 @@ export const SEO_ROUTES: Record<string, SeoRouteConfig> = {
     seoDescription: 'Explore collaborations, sponsorships, and healthcare implementations that help Foundation29 improve equitable access to diagnostic support.',
     canonicalPath: '/collaboration'
   },
+  '/donate': {
+    seoTitle: 'Donate to DxGPT | Keep AI Diagnostic Support Free',
+    seoDescription: 'DxGPT is free and ad-free thanks to donations to Foundation29, a non-profit. Help cover AI and server costs so anyone can get diagnostic support.',
+    canonicalPath: '/donate'
+  },
   '/integration': {
     seoTitle: 'Integrate DxGPT into Healthcare Workflows',
     seoDescription: 'Explore API and deployment options for integrating DxGPT diagnostic support into healthcare systems and clinical workflows.',

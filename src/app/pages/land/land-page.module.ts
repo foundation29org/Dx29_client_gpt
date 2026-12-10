@@ -20,6 +20,8 @@ import { CollaborationComponent } from "./collaboration/collaboration.component"
 import { Foundation29Component } from "./foundation29/foundation29.component";
 import { IntegrationComponent } from "./integration/integration.component";
 import { BetaPageComponent } from "./beta/beta-page.component";
+import { DonatePageComponent } from "./donate/donate-page.component";
+import { DonatePromptComponent } from "./donate/donate-prompt.component";
 
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -68,7 +70,9 @@ import { CountryContextComponent } from 'app/shared/components/country-context/c
         CollaborationComponent,
         Foundation29Component,
         IntegrationComponent,
-        BetaPageComponent
+        BetaPageComponent,
+        DonatePageComponent,
+        DonatePromptComponent
     ]
 })
 export class LandPageModule { }
