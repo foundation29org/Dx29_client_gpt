@@ -658,17 +658,40 @@ i{
   }
 }
 
+/* Donde la etiqueta no cabe en la barra, el botón no se queda en un corazón suelto (no se
+   entiende y acaba saltando de línea): pasa a ser una entrada más del menú. */
+.donate-menu-item {
+  display: none;
+
+  .nav-link-icon,
+  .nav-link span {
+    color: var(--accent-color, #B30000);
+  }
+
+  .nav-link span {
+    font-weight: 600;
+  }
+}
+
 /* Las etiquetas largas (francés, ruso, ucraniano) no caben por debajo de 400 px. */
 @media (max-width: 399.98px) {
-  .donate-nav-btn--long {
-    @include donate-nav-icon-only;
+  .donate-nav-item--long {
+    display: none;
+  }
+
+  .donate-menu-item--long {
+    display: block;
   }
 }
 
 /* Por debajo de 360 px no cabe ninguna etiqueta. */
 @media (max-width: 359.98px) {
-  .donate-nav-btn {
-    @include donate-nav-icon-only;
+  .donate-nav-item {
+    display: none;
+  }
+
+  .donate-menu-item {
+    display: block;
   }
 }
 
