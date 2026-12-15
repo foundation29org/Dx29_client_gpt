@@ -64,6 +64,7 @@ export class DonatePageComponent implements OnInit, OnDestroy {
   private source = 'direct';
   private subscription = new Subscription();
   private formatters = new Map<string, Intl.NumberFormat>();
+  private brandSplits = new Map<string, { before: string; after: string } | null>();
 
   constructor(
     private route: ActivatedRoute,
@@ -220,6 +221,21 @@ export class DonatePageComponent implements OnInit, OnDestroy {
   goToBox(): void {
     this.scrollToBox();
     this.donateBox?.nativeElement.focus({ preventScroll: true });
+  }
+
+  /**
+   * Parte un texto alrededor de «DxGPT» para que la marca no pase a mayúsculas en los títulos
+   * con text-transform: uppercase. Se guarda por texto para no crear un objeto en cada pintado.
+   */
+  splitBrand(text: string): { before: string; after: string } | null {
+    if (!this.brandSplits.has(text)) {
+      const index = text ? text.indexOf('DxGPT') : -1;
+      this.brandSplits.set(text, index === -1 ? null : {
+        before: text.slice(0, index),
+        after: text.slice(index + 'DxGPT'.length)
+      });
+    }
+    return this.brandSplits.get(text) ?? null;
   }
 
   formatEuros(value: number): string {
