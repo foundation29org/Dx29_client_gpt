@@ -8,7 +8,7 @@
       <div class="donate-copy">
         <p class="donate-eyebrow">{{ 'donate.eyebrow' | translate }}</p>
         <h1 class="donate-h1">
-          <span>{{ 'donate.heroLine1' | translate }}</span>
+          <span><ng-container *ngTemplateOutlet="withBrand; context: { $implicit: ('donate.heroLine1' | translate) }"></ng-container></span>
           <span class="donate-accent">{{ 'donate.heroLine2' | translate }}</span>
         </h1>
         <p class="donate-intro">{{ 'donate.heroIntro' | translate: { count: monthlyQueriesFloor } }}</p>
@@ -129,7 +129,7 @@
     <div class="donate-wrap">
       <dl class="donate-stats__grid">
         <div class="donate-stat">
-          <dt>{{ 'donate.statQueries' | translate }}</dt>
+          <dt><ng-container *ngTemplateOutlet="withBrand; context: { $implicit: ('donate.statQueries' | translate) }"></ng-container></dt>
           <dd>{{ totalQueries }}</dd>
         </div>
         <div class="donate-stat" *ngIf="countries">
@@ -141,7 +141,7 @@
           <dd>{{ lastMonthQueries }}</dd>
         </div>
         <div class="donate-stat">
-          <dt>{{ 'donate.statFree' | translate }}</dt>
+          <dt><ng-container *ngTemplateOutlet="withBrand; context: { $implicit: ('donate.statFree' | translate) }"></ng-container></dt>
           <dd>{{ formatEuros(0) }}</dd>
         </div>
       </dl>
@@ -214,3 +214,9 @@
   </section>
 
 </div>
+
+<!-- Texto con «DxGPT» dentro: la marca va aparte para que text-transform: uppercase no la cambie -->
+<ng-template #withBrand let-text>
+  <ng-container *ngIf="splitBrand(text) as part; else plainText">{{ part.before }}<span class="donate-brand">DxGPT</span>{{ part.after }}</ng-container>
+  <ng-template #plainText>{{ text }}</ng-template>
+</ng-template>

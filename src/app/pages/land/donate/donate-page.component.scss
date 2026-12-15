@@ -108,7 +108,8 @@ $green: #0f7a55;
   text-transform: uppercase;
   overflow-wrap: break-word;
 
-  span {
+  // Solo las dos líneas del título; la marca de dentro sigue en su línea
+  > span {
     display: block;
   }
 }
@@ -533,6 +534,11 @@ $green: #0f7a55;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
+}
+
+// La marca se escribe siempre DxGPT, también dentro de los textos en mayúsculas
+.donate-brand {
+  text-transform: none;
 }
 
 // Secciones
