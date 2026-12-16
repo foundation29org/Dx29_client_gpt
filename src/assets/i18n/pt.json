@@ -1788,6 +1788,8 @@
     "faqCancelA": "Sim, quando quiser. Pode fazê-lo na sua conta da Donorbox ou escrevendo para {{email}}.",
     "faqAbroadQ": "E se não viver em Espanha?",
     "faqAbroadA": "Pode doar a partir de qualquer país, com cartão. A dedução fiscal é para quem paga impostos em Espanha; noutros países depende da legislação local.",
+    "faqAbroadOutsideA": "Pode doar a partir de qualquer país, com cartão, e receberá o recibo por e-mail. Se no seu país for possível deduzir donativos a fundações de outros países da UE e lhe pedirem algum documento, escreva-nos para {{email}} e enviamo-lo.",
+    "faqSpainLink": "Paga impostos em Espanha? Veja quanto recupera",
     "faqWhoQ": "Quem está por trás?",
     "faqWhoA": "A Foundation29 é uma fundação espanhola sem fins lucrativos. Desde 2017 cria ferramentas gratuitas de inteligência artificial para pessoas com doenças raras e os seus médicos.",
     "companiesTitle": "Empresa ou instituição?",

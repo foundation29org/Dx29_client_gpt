@@ -1788,6 +1788,8 @@
     "faqCancelA": "Tak, w każdej chwili. Zrobisz to na swoim koncie Donorbox lub pisząc na adres {{email}}.",
     "faqAbroadQ": "A jeśli nie mieszkam w Hiszpanii?",
     "faqAbroadA": "Możesz przekazać darowiznę z dowolnego kraju, kartą. Ulga podatkowa dotyczy osób płacących podatki w Hiszpanii; w innych krajach zależy od lokalnych przepisów.",
+    "faqAbroadOutsideA": "Możesz przekazać darowiznę z dowolnego kraju, kartą, a potwierdzenie otrzymasz e-mailem. Jeśli w Twoim kraju można odliczyć darowizny na rzecz fundacji z innych krajów UE i potrzebne są dokumenty, napisz na adres {{email}}, a je wyślemy.",
+    "faqSpainLink": "Płacisz podatki w Hiszpanii? Zobacz, ile odzyskasz",
     "faqWhoQ": "Kto za tym stoi?",
     "faqWhoA": "Foundation29 to hiszpańska fundacja non-profit. Od 2017 roku tworzy bezpłatne narzędzia oparte na sztucznej inteligencji dla osób z chorobami rzadkimi i ich lekarzy.",
     "companiesTitle": "Firma lub instytucja?",

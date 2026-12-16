@@ -72,7 +72,8 @@
                 </div>
               </div>
 
-              <label class="donate-tax-toggle">
+              <!-- Fuera de España la casilla se leería como «la ventaja fiscal es para otros»; la pregunta frecuente lleva aquí -->
+              <label class="donate-tax-toggle" *ngIf="inSpain || paysTaxInSpain">
                 <input type="checkbox" [checked]="paysTaxInSpain" (change)="paysTaxInSpain = $any($event.target).checked">
                 <span>{{ 'donate.taxToggle' | translate }}</span>
               </label>
@@ -189,7 +190,15 @@
       </details>
       <details>
         <summary>{{ 'donate.faqAbroadQ' | translate }}</summary>
-        <p>{{ 'donate.faqAbroadA' | translate }}</p>
+        <p *ngIf="inSpain; else abroadAnswer">{{ 'donate.faqAbroadA' | translate }}</p>
+        <ng-template #abroadAnswer>
+          <p>
+            <span [innerHTML]="'donate.faqAbroadOutsideA' | translate: { email: supportEmailLink }"></span>
+            <ng-container *ngIf="!paysTaxInSpain">
+              {{ ' ' }}<button type="button" class="donate-faq-link" (click)="showSpanishDeduction()">{{ 'donate.faqSpainLink' | translate }}</button>
+            </ng-container>
+          </p>
+        </ng-template>
       </details>
       <details>
         <summary>{{ 'donate.faqWhoQ' | translate }}</summary>
