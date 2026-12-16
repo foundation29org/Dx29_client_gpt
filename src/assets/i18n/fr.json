@@ -1788,6 +1788,8 @@
     "faqCancelA": "Oui, quand vous voulez. Vous pouvez le faire depuis votre compte Donorbox ou en écrivant à {{email}}.",
     "faqAbroadQ": "Et si je ne vis pas en Espagne ?",
     "faqAbroadA": "Vous pouvez donner depuis n'importe quel pays, par carte. La déduction fiscale concerne les personnes qui paient leurs impôts en Espagne ; dans les autres pays, elle dépend de la réglementation locale.",
+    "faqAbroadOutsideA": "Vous pouvez donner depuis n'importe quel pays, par carte, et vous recevrez le reçu par e-mail. Si votre pays permet de déduire les dons à des fondations d'autres pays de l'UE et vous demande des justificatifs, écrivez-nous à {{email}} et nous vous les enverrons.",
+    "faqSpainLink": "Vous payez vos impôts en Espagne ? Voyez combien vous récupérez",
     "faqWhoQ": "Qui est derrière DxGPT ?",
     "faqWhoA": "Foundation29 est une fondation espagnole à but non lucratif. Depuis 2017, elle crée des outils gratuits d'intelligence artificielle pour les personnes atteintes de maladies rares et leurs médecins.",
     "companiesTitle": "Entreprise ou institution ?",

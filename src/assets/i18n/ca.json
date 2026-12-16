@@ -1788,6 +1788,8 @@
     "faqCancelA": "Sí, quan vulguis. Ho fas des del teu compte de Donorbox o escrivint a {{email}}.",
     "faqAbroadQ": "I si no visc a Espanya?",
     "faqAbroadA": "Pots donar des de qualsevol país, amb targeta. La deducció fiscal és per a qui tributa a Espanya; en altres països depèn de la normativa local.",
+    "faqAbroadOutsideA": "Pots donar des de qualsevol país, amb targeta, i rebràs el rebut per correu electrònic. Si al teu país es poden deduir donacions a fundacions d'altres països de la UE i et demanen algun document, escriu-nos a {{email}} i te l'enviem.",
+    "faqSpainLink": "Tributes a Espanya? Mira quant et torna Hisenda",
     "faqWhoQ": "Qui hi ha al darrere?",
     "faqWhoA": "Fundación 29 és una fundació espanyola sense ànim de lucre. Des del 2017 crea eines gratuïtes amb intel·ligència artificial per a persones amb malalties rares i els seus metges.",
     "companiesTitle": "Empresa o institució?",
