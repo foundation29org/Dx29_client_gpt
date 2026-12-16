@@ -1788,6 +1788,8 @@
     "faqCancelA": "Ja, jederzeit. Das geht über Ihr Donorbox-Konto oder per E-Mail an {{email}}.",
     "faqAbroadQ": "Und wenn ich nicht in Spanien lebe?",
     "faqAbroadA": "Sie können aus jedem Land per Karte spenden. Der Steuerabzug gilt für Personen, die in Spanien Steuern zahlen; in anderen Ländern hängt er von den dortigen Vorschriften ab.",
+    "faqAbroadOutsideA": "Sie können aus jedem Land per Karte spenden und erhalten die Quittung per E-Mail. Wenn Ihr Land Spenden an Stiftungen in anderen EU-Ländern steuerlich anerkennt und Unterlagen verlangt, schreiben Sie an {{email}} – wir schicken sie Ihnen.",
+    "faqSpainLink": "In Spanien steuerpflichtig? So viel bekommen Sie zurück",
     "faqWhoQ": "Wer steht dahinter?",
     "faqWhoA": "Foundation29 ist eine gemeinnützige spanische Stiftung. Seit 2017 entwickelt sie kostenlose Werkzeuge mit künstlicher Intelligenz für Menschen mit seltenen Erkrankungen und ihre Ärztinnen und Ärzte.",
     "companiesTitle": "Unternehmen oder Institution?",

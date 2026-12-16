@@ -56,6 +56,8 @@ export class DonatePageComponent implements OnInit, OnDestroy {
   period: DonatePeriod = 'monthly';
   presetAmount = DEFAULT_AMOUNT.monthly;
   customAmount = '';
+  /** La zona horaria del navegador es de España. Fuera, la casilla de la deducción no se muestra. */
+  inSpain = false;
   paysTaxInSpain = false;
   showTaxDetails = false;
   donorboxEmbedUrl: SafeResourceUrl | null = null;
@@ -92,7 +94,8 @@ export class DonatePageComponent implements OnInit, OnDestroy {
 
     const from = this.route.snapshot.queryParamMap.get('from') || '';
     this.source = KNOWN_SOURCES.includes(from) ? from : 'direct';
-    this.paysTaxInSpain = this.isInSpain();
+    this.inSpain = this.isInSpain();
+    this.paysTaxInSpain = this.inSpain;
     // event_label es lo único que llega a GA4: lleva el origen para poder desglosarlo allí
     this.analyticsService.trackEvent('Donate page - view', { from: this.source, event_label: this.source });
   }
@@ -181,6 +184,13 @@ export class DonatePageComponent implements OnInit, OnDestroy {
     this.customAmount = digits;
     // El campo se queda solo con los dígitos aunque el valor del modelo no cambie
     input.value = digits;
+  }
+
+  /** Enlace de la pregunta «¿Y si no vivo en España?» para quien tributa en España con el navegador en otra zona horaria. */
+  showSpanishDeduction(): void {
+    this.paysTaxInSpain = true;
+    this.analyticsService.trackEvent('Donate page - spain tax link', { from: this.source, event_label: this.source });
+    this.scrollToBox();
   }
 
   toggleTaxDetails(): void {

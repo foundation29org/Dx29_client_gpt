@@ -675,6 +675,26 @@ $green: #0f7a55;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  .donate-faq-link {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $ink;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: $red-soft;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid rgba(255, 122, 117, 0.85);
+      outline-offset: 2px;
+    }
+  }
 }
 
 // Cierre
