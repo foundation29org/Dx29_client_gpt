@@ -62,8 +62,10 @@ export class AboutUsPageComponent {
         { id: 'opus55', name: 'Claude Opus 5.5 low', short: 'Claude Opus 5.5', family: 'opus55', effort: 1, r1: 66.2, r3: 82.4, r5: 85.2, cov: 85.2, avgPos: 1.346, sec: 12.8, secDisplay: '12,8s', p1: 139, p23: 34, p45: 6, p6p: 0, color: '#ef4444', radarDefault: true, keyLabel: true, boldModel: true },
         { id: 'gem4carbon', name: 'gemini-4-carbon low', short: 'gemini-4-carbon', family: 'gem4c', effort: 1, r1: 64.8, r3: 82.9, r5: 87.1, cov: 87.1, avgPos: 1.410, sec: 15.2, secDisplay: '15,2s', p1: 136, p23: 38, p45: 9, p6p: 0, color: '#1d4ed8', radarDefault: true, keyLabel: true },
         { id: 'sol61', name: 'gpt-6.1-sol low', short: 'gpt-6.1-sol ⭐', family: 'sol61', effort: 1, r1: 64.8, r3: 83.3, r5: 86.2, cov: 86.2, avgPos: 1.381, sec: 18.2, secDisplay: '18,2s', p1: 136, p23: 39, p45: 6, p6p: 0, color: '#0f172a', radarDefault: true, keyLabel: true, isProd: true, boldModel: true },
+        { id: 'astra63', name: 'gpt-6.3-astra low', short: 'gpt-6.3-astra', family: 'astra63', effort: 1, r1: 64.8, r3: 82.4, r5: 86.2, cov: 86.2, avgPos: 1.414, sec: 29.9, secDisplay: '29,9s', p1: 136, p23: 37, p45: 8, p6p: 0, color: '#c026d3', radarDefault: false, keyLabel: true },
         { id: 'opus5', name: 'Claude Opus 5 low', short: 'Claude Opus 5', family: 'opus5', effort: 1, r1: 63.3, r3: 81.0, r5: 84.3, cov: 84.3, avgPos: 1.390, sec: 18.9, secDisplay: '18,9s', p1: 133, p23: 37, p45: 7, p6p: 0, color: '#f87171', radarDefault: false, keyLabel: false },
         { id: 'gem4argon', name: 'gemini-4-argon low', short: 'gemini-4-argon', family: 'gem4a', effort: 1, r1: 63.3, r3: 81.0, r5: 84.8, cov: 84.8, avgPos: 1.404, sec: 18.2, secDisplay: '18,2s', p1: 133, p23: 37, p45: 8, p6p: 0, color: '#3b82f6', radarDefault: false, keyLabel: true },
+        { id: 'sol62', name: 'gpt-6.2-sol low', short: 'gpt-6.2-sol', family: 'sol62', effort: 1, r1: 62.4, r3: 81.4, r5: 85.7, cov: 85.7, avgPos: 1.478, sec: 10.5, secDisplay: '10,5s', p1: 131, p23: 40, p45: 9, p6p: 0, color: '#4f46e5', radarDefault: false, keyLabel: true },
         { id: 'terra56med', name: 'gpt-5.6-terra medium', short: 'gpt-5.6-terra med', family: 'terra', effort: 2, r1: 61.0, r3: 80.5, r5: 82.9, cov: 82.9, avgPos: 1.402, sec: 9.6, secDisplay: '9,6s', p1: 128, p23: 41, p45: 5, p6p: 0, color: '#10b981', radarDefault: false, keyLabel: false },
         { id: 'terra56high', name: 'gpt-5.6-terra high', short: 'gpt-5.6-terra high', family: 'terra', effort: 3, r1: 60.5, r3: 80.5, r5: 82.9, cov: 82.9, avgPos: 1.379, sec: 12.4, secDisplay: '12,4s', p1: 127, p23: 42, p45: 5, p6p: 0, color: '#6ee7b7', radarDefault: false, keyLabel: false },
         { id: 'sonnet55', name: 'Claude Sonnet 5.5 low', short: 'Claude Sonnet 5.5', family: 'sonnet', effort: 1, r1: 59.5, r3: 76.2, r5: 78.6, cov: 78.6, avgPos: 1.370, sec: 10.3, secDisplay: '10,3s', p1: 125, p23: 35, p45: 5, p6p: 0, color: '#fb923c', radarDefault: false, keyLabel: true },
@@ -320,9 +322,10 @@ export class AboutUsPageComponent {
                 const y1 = ly - h + 2;
                 const y2 = ly + 2;
 
+                // Leaving the plot clips the label, which is worse than touching a point: weigh it above any overlap
                 let pen = 0;
-                if (x1 < padL + 2 || x2 > W - padR - 2) pen += 4000;
-                if (y1 < padT + 2 || y2 > H - padB - 2) pen += 4000;
+                if (x1 < padL + 2 || x2 > W - padR - 2) pen += 100000;
+                if (y1 < padT + 2 || y2 > H - padB - 2) pen += 100000;
 
                 for (const b of occupied) {
                     const ox = Math.max(0, Math.min(x2, b.x2) - Math.max(x1, b.x1));
