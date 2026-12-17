@@ -10,6 +10,7 @@ import { UuidService } from 'app/shared/services/uuid.service';
 import { MedicalAnswerFeedbackComponent } from '../medical-answer-feedback/medical-answer-feedback.component';
 import { MedicalAnswerData, MedicalAnswerReference } from './medical-answer.model';
 import { buildReferenceTitle, referenceSourceLabel } from './medical-reference-title';
+import { stripRemoteMedia } from '../../../shared/utils/strip-remote-media';
 
 /** Búsqueda, en el extracto de una fuente, del texto que respalda la frase citada. */
 interface CitationLookup {
@@ -361,7 +362,7 @@ export class MedicalAnswerViewComponent implements OnChanges, OnDestroy {
       parsedContent = this.normalizeListItemHeadings(parsedContent);
       parsedContent = this.normalizeHeadingHierarchy(parsedContent);
       parsedContent = this.processReferenceLinks(parsedContent);
-      parsedContent = this.addSafeLinkAttributes(parsedContent);
+      parsedContent = stripRemoteMedia(this.addSafeLinkAttributes(parsedContent));
 
       if (version === this.processingVersion) {
         this.htmlContent = parsedContent;
@@ -369,7 +370,7 @@ export class MedicalAnswerViewComponent implements OnChanges, OnDestroy {
     } catch (error) {
       this.insightsService.trackException(error);
       if (version === this.processingVersion) {
-        this.htmlContent = this.answer.content || '';
+        this.htmlContent = stripRemoteMedia(this.answer.content || '');
       }
     }
   }
@@ -538,11 +539,11 @@ export class MedicalAnswerViewComponent implements OnChanges, OnDestroy {
       .filter(html => html.length > 0);
 
     // Los enlaces de los extractos se abren en otra pestaña, como los de la respuesta
-    return this.addSafeLinkAttributes(
+    return stripRemoteMedia(this.addSafeLinkAttributes(
       renderedExcerpts
         .map(html => `<div class="snippet-excerpt">${html}</div>`)
         .join('')
-    );
+    ));
   }
 
   /**
