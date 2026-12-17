@@ -857,6 +857,7 @@
           [id]="'followup-answer-' + i"
           class="followup-textarea" 
           rows="2" 
+          maxlength="2000"
           [placeholder]="(hypothesisFollowUpDisease ? 'land.diagnosticGuidance.answerPlaceholder' : 'land.followup.modal.answer_placeholder') | translate"
           [(ngModel)]="followUpAnswers[i]"
           (input)="updateFollowUpAnswer(i, followUpAnswers[i])">
