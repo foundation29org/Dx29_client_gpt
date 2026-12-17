@@ -125,7 +125,7 @@ export class IframeParamsService {
         }, '*');
       }
     } catch (e) {
-      console.log('No se pudo comunicar con el iframe padre:', e);
+      // Sin acceso al padre: se sigue sin él
     }
   }
 
@@ -135,8 +135,7 @@ export class IframeParamsService {
   private updateParams(newParams: IframeParams): void {
     this.currentParams = { ...this.currentParams, ...newParams };
     this.paramsSubject.next(this.currentParams);
-    
-    console.log('Parámetros actualizados:', this.currentParams);
+
   }
 
   /**

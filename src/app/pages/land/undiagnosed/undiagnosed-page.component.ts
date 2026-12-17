@@ -31,6 +31,7 @@ import {
     hasCompressibleImages,
     isUploadConnectionFailure
 } from 'app/shared/utils/upload-recovery';
+import { stripRemoteMedia } from '../../../shared/utils/strip-remote-media';
 declare let gtag: any;
 
 // Imagen procesada por /medical/analyze. El servidor nunca devuelve URLs:
@@ -698,19 +699,6 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                         (hiddenButton as HTMLElement).click();
                     }
                 }, 500);
-            }
-            
-            // Log de parámetros recibidos para debugging
-            if (params.centro) {
-                console.log('Centro hospitalario detectado:', params.centro);
-            }
-            
-            if (params.ambito) {
-                console.log('Ámbito detectado:', params.ambito);
-            }
-            
-            if (params.especialidad) {
-                console.log('Especialidad detectada:', params.especialidad);
             }
             
             // Enviar evento de analytics si hay parámetros
@@ -1924,13 +1912,6 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                 msgError = this.translate.instant(rejectionKey);
             } else if (err.error.error && err.error.error.code === 'content_filter') {
                 msgError = this.translate.instant('generics.sorry cant anwser1');
-            } else if (err.error.type === 'invalid_request_error') {
-                if (err.error.code === 'string_above_max_length') {
-                    this.lauchEvent('error max tokens: '+this.medicalTextOriginal.length);
-                    msgError = this.translate.instant('generics.sorry cant anwser3');
-                } else {
-                    msgError = err.error.code + ': ' + err.error.message;
-                }
             } else if (err.error.message) {
                 switch(err.error.message) {
                     case 'Invalid request format or content':
@@ -2446,7 +2427,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
                     if (res.data.type === 'differential') {
                       this.symptomsDifferencial = res.data.symptoms;
                     } else {
-                      this.answerAI = res.data.content;
+                      this.answerAI = stripRemoteMedia(res.data.content);
                     }
                     this.loadingAnswerAI = false;
                     this.lauchEvent("Info Disease");
