@@ -735,8 +735,7 @@ export class BetaPageComponent implements OnInit, OnDestroy {
             'ambito',
             'especialidad',
             'turno',
-            'servicio',
-            'id_paciente'
+            'servicio'
         ];
         return validFields.reduce((filtered, field) => {
             const value = params[field];
