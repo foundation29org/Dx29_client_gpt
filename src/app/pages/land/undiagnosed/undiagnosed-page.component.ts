@@ -1565,7 +1565,8 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         if (!params) return {};
         
         // Solo permitir estos campos específicos
-        const validFields = ['centro', 'ambito', 'especialidad', 'turno', 'servicio', 'id_paciente'];
+        // id_paciente no se envía (17-12-2026): ninguna integración lo usa y es un dato del paciente
+        const validFields = ['centro', 'ambito', 'especialidad', 'turno', 'servicio'];
         
         const filteredParams: any = {};
         
