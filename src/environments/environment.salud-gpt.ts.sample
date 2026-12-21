@@ -1,0 +1,10 @@
+import { Environment } from './environment.model';
+
+// Sample only: copy it without .sample and fill in real values. Never commit secrets here.
+export const environment: Environment = {
+  production: false,
+  api: '',  // Server URL: 'http://<direction>:<port>'
+  tenantId: '',  // Tenant identifier (DxGPT, Salud GPT...)
+  INSTRUMENTATION_KEY: '',  // Application Insights instrumentation key
+  hotjarSiteId: '',  // Hotjar ID
+};
