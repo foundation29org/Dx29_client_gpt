@@ -793,7 +793,7 @@
     </div>
 
     <!-- Sin miniaturas: el servidor no expone URLs. Las imágenes quedan
-         congeladas tras el análisis; para cambiarlas hay que empezar de nuevo. -->
+         congeladas tras el análisis; para añadir otra se vuelve al paso 1 con todo lo de antes. -->
     <div *ngIf="currentImages.length > 0" class="edit-images-section">
       <p class="disease-section-label mb-2">
         <i class="fas fa-image me-2" aria-hidden="true"></i>{{'diagnosis.Associated image' | translate}}
@@ -809,6 +809,10 @@
         </li>
       </ul>
     </div>
+    <button type="button" class="edit-add-file-btn" [disabled]="callingAI" (click)="addFilesFromEdit()">
+      <i class="fa fa-paperclip me-1" aria-hidden="true"></i>{{'land.Add file to case' | translate }}
+    </button>
+    <p class="edit-add-file-hint">{{'land.Add file to case hint' | translate }}</p>
   </div>
   <div class="followup-footer">
     <button type="button" class="followup-skip-btn" (click)="closeModal();">{{'generics.Cancel' | translate }}</button>
