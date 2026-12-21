@@ -1096,6 +1096,8 @@
     "Answer": "Answer",
     "Select the symptoms": "Select the the additional symptoms you have to recalculate the list of proposed diseases. They are ordered with the most likely at the top",
     "Recalculate": "Recalculate",
+    "Add file to case": "Add image or document",
+    "Add file to case hint": "You'll go back to the start with your text and files to add it and analyze again.",
     "Select at least one symptom": "Select at least one symptom",
     "Donate": "Donate",
     "supportDxGPT": {
