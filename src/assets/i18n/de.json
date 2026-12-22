@@ -1096,6 +1096,8 @@
     "Answer": "Antwort",
     "Select the symptoms": "Wählen Sie die zusätzlichen Symptome aus, die Sie haben, um die Liste der vorgeschlagenen Krankheiten neu zu berechnen. Sie sind mit den wahrscheinlichsten oben geordnet",
     "Recalculate": "Neu berechnen",
+    "Add file to case": "Bild oder Dokument hinzufügen",
+    "Add file to case hint": "Sie kehren mit Ihrem Text und Ihren Dateien zum Anfang zurück, um es hinzuzufügen und erneut zu analysieren.",
     "Select at least one symptom": "Wählen Sie mindestens ein Symptom",
     "Donate": "Spenden",
     "supportDxGPT": {

@@ -28,6 +28,8 @@
               "src/sitemap.xml",
               "src/robots.txt",
               "src/llms.txt",
+              "src/manifest.webmanifest",
+              "src/sw.js",
               {
                 "glob": "staticwebapp.config.json",
                 "input": ".",

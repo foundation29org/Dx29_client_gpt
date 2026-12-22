@@ -1096,6 +1096,8 @@
     "Answer": "Resposta",
     "Select the symptoms": "Selecciona els símptomes addicionals que tens, per recalcular la llista de malalties proposades. Estan ordenats amb els més probables a la part superior",
     "Recalculate": "Recalcular",
+    "Add file to case": "Afegir imatge o document",
+    "Add file to case hint": "Tornaràs a l'inici amb el teu text i els teus fitxers per afegir-lo i analitzar de nou.",
     "Select at least one symptom": "Selecciona almenys un símptoma",
     "Donate": "Dona",
     "supportDxGPT": {

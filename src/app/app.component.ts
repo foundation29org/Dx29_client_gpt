@@ -12,6 +12,7 @@ import { UuidService } from './shared/services/uuid.service';
 import { BrandingService } from './shared/services/branding.service';
 import { AnalyticsService } from './shared/services/analytics.service';
 import { WebVitalsService } from './shared/services/web-vitals.service';
+import { PwaService } from './shared/services/pwa.service';
 import { DEFAULT_SEO, getSeoForUrl, SeoRouteConfig } from './shared/seo/seo-routes';
 import { redactParamString, redactUrlParams } from './shared/utils/url-privacy';
 
@@ -68,6 +69,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private brandingService: BrandingService,
     private analyticsService: AnalyticsService,
     private webVitalsService: WebVitalsService,
+    private pwaService: PwaService,
     @Optional() @Inject(REQUEST) private request: Request | null
   ) {
     // Inicializar el UUID al inicio de la aplicación
@@ -291,6 +293,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (isBrowser) {
       this.iconsService.loadIcons();
       this.webVitalsService.start();
+      this.pwaService.init();
     }
     
     // Inicializar el servicio de branding y configurar cookies cuando esté listo

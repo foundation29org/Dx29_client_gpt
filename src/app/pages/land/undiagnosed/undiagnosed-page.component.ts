@@ -567,7 +567,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             }));
     }
 
-    async goPrevious() {
+    async goPrevious(keepFiles = false) {
         this.topRelatedConditions = [];
         this.currentStep = 1;
         // Notificar que ya no hay diagnósticos activos
@@ -576,8 +576,10 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
         document.getElementById('initsteps')?.scrollIntoView({ behavior: "smooth" });
         this.clearText();
         this.filesAnalyzed = false;
-        this.selectedFiles = [];
-        this.fileProcessingStatuses.clear();
+        if (!keepFiles) {
+            this.selectedFiles = [];
+            this.fileProcessingStatuses.clear();
+        }
         this.failedDocumentNames = [];
         this.notMedicalImageNames = [];
         this.lastMultimodalCorrelationId = '';
@@ -3197,6 +3199,28 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
             this.modalReference.close();
             this.modalReference = undefined;
         }
+    }
+
+    /**
+     * «Añadir imagen o documento» desde Editar descripción: vuelve al paso 1 con el texto
+     * y los ficheros de antes y abre el selector, para añadir lo que faltaba y repetir el
+     * análisis completo (no se puede añadir a una subida ya analizada).
+     * Se parte del texto del modal, que conserva las respuestas de «Mejorar resultados» y
+     * lo editado. Si ya incluía el contenido de algún documento, al reenviarlo queda
+     * repetido; el resumen del servidor lo junta, y así no se pierde nada de lo escrito.
+     */
+    async addFilesFromEdit() {
+        if (this.callingAI) {
+            return;
+        }
+        const text = this.editmedicalText;
+        this.lauchEvent('Add file from edit');
+        this.closeModal();
+        this.medicalTextOriginal = text;
+        this.medicalTextEng = text;
+        await this.goPrevious(true);
+        // El clic del modal aún cuenta como gesto del usuario, así que el navegador deja abrir el selector
+        this.mainFileInput?.nativeElement.click();
     }
 
     async openDescripModal(panel: any) {
