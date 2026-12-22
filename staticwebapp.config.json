@@ -61,6 +61,12 @@
       }
     },
     {
+      "route": "/sw.js",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
       "route": "/*.js",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
@@ -73,6 +79,9 @@
       }
     }
   ],
+  "mimeTypes": {
+    ".webmanifest": "application/manifest+json"
+  },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin"

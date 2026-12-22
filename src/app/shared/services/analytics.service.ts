@@ -2,6 +2,7 @@ import { Injectable, Inject, DOCUMENT } from '@angular/core';
 
 import { environment } from 'environments/environment';
 import { InsightsService } from './azureInsights.service';
+import { getDisplayMode } from '../utils/display-mode';
 
 declare let gtag: any;
 
@@ -213,7 +214,13 @@ export class AnalyticsService {
       }
       (window as any).gtag = gtag;
       gtag('js', new Date());
-      gtag('config', analyticsId, this.getReferrerParams());
+      // display_mode va en todos los eventos de GA4: 'standalone' si se abrió desde la app
+      // instalada (pwa.service.ts). Para verlo en informes hay que darlo de alta como
+      // dimensión personalizada de evento en GA4.
+      gtag('config', analyticsId, {
+        ...this.getReferrerParams(),
+        display_mode: getDisplayMode(this.document.defaultView)
+      });
 
       this.googleAnalyticsLoaded = true;
     };
