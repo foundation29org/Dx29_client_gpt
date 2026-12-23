@@ -179,7 +179,7 @@
         "title": "Un testbed conçu pour relever le défi",
         "description": "L'évaluation combine trois jeux de données complémentaires :",
         "sources": "Sources de cas:",
-        "source1": "Cas narratifs : 300 cas en texte libre. Le chiffre principal provient des 210 cas réels validés par un médecin : 150 cas cliniques publiés dans PubMed entre juillet et octobre 2026, presque tous après la date limite d'entraînement des modèles, et 60 cas d'urgences en espagnol. L'ensemble comprend aussi 60 questions d'examen (MedQA et MedBullets) et 30 cas synthétiques de maladies rares.",
+        "source1": "Cas narratifs : 300 cas en texte libre. Le chiffre principal provient des 210 cas réels validés par un médecin : 150 cas cliniques publiés dans PubMed entre juillet et octobre 2026, presque tous après la date limite d'entraînement des modèles (sauf pour Claude Opus 5.6, entraîné sur des données allant jusqu'en octobre 2026), et 60 cas d'urgences en espagnol. L'ensemble comprend aussi 60 questions d'examen (MedQA et MedBullets) et 30 cas synthétiques de maladies rares.",
         "source2": "Maladies rares : 2 907 cas décrits avec des termes HPO, issus de DDD, RAMEDIS, LIRICAL, MyGene2, MME et HMS.",
         "source3": "Images : 250 cas MedReaMM validés par des experts, avec leurs images médicales.",
         "source4": "Track HPO indépendant : 3 017 cas de maladies rares issus de DDD, RAMEDIS, LIRICAL, MyGene2, MME et HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Évaluation avec images",
-            "description": "Dans une évaluation de 250 cas cliniques avec leurs images (MedReaMM), l'analyse approfondie (Claude Fable 5.2) a placé le diagnostic de référence en première position dans 78,0 % des cas et parmi les cinq premiers dans 86,4 %. Sur les mêmes cas, gpt-6.1-sol, le modèle par défaut, l'a fait dans 71,2 % et 82,8 % des cas."
+            "description": "Dans une évaluation de 250 cas cliniques avec leurs images (MedReaMM), l'analyse approfondie (Claude Opus 5.6) a placé le diagnostic de référence en première position dans 79,2 % des cas et parmi les cinq premiers dans 88,0 %. Sur les mêmes cas, gpt-6.1-sol, le modèle par défaut, l'a fait dans 70,4 % et 82,8 % des cas."
           },
           "reference": "📊 Résultats complets, méthodologie et configuration auditables sur :",
           "repository": "Référentiel DxGPT-Bench-Lab",

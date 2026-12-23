@@ -179,7 +179,7 @@
         "title": "Ein Testfeld, das das System herausfordert",
         "description": "Die Evaluation kombiniert drei sich ergänzende Datensätze:",
         "sources": "Fallquellen:",
-        "source1": "Narrative Fälle: 300 Fälle im Freitext. Die Hauptkennzahl stammt aus den 210 realen, ärztlich validierten Fällen: 150 Fallberichte, die zwischen Juli und Oktober 2026 in PubMed veröffentlicht wurden, fast alle nach dem Trainingsstichtag der Modelle, und 60 Notaufnahmefälle auf Spanisch. Hinzu kommen 60 Prüfungsfragen (MedQA und MedBullets) und 30 synthetische Fälle seltener Erkrankungen.",
+        "source1": "Narrative Fälle: 300 Fälle im Freitext. Die Hauptkennzahl stammt aus den 210 realen, ärztlich validierten Fällen: 150 Fallberichte, die zwischen Juli und Oktober 2026 in PubMed veröffentlicht wurden, fast alle nach dem Trainingsstichtag der Modelle (außer bei Claude Opus 5.6, das mit Daten bis Oktober 2026 trainiert wurde), und 60 Notaufnahmefälle auf Spanisch. Hinzu kommen 60 Prüfungsfragen (MedQA und MedBullets) und 30 synthetische Fälle seltener Erkrankungen.",
         "source2": "Seltene Erkrankungen: 2.907 Fälle, beschrieben mit HPO-Begriffen, aus DDD, RAMEDIS, LIRICAL, MyGene2, MME und HMS.",
         "source3": "Bilder: 250 von Fachleuten validierte MedReaMM-Fälle mit ihren medizinischen Bildern.",
         "source4": "Unabhängiger HPO-Track: 3.017 Fälle seltener Erkrankungen aus DDD, RAMEDIS, LIRICAL, MyGene2, MME und HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Auswertung mit Bildern",
-            "description": "In einer Auswertung von 250 klinischen Fällen mit ihren Bildern (MedReaMM) setzte die Tiefenanalyse (Claude Fable 5.2) die Referenzdiagnose in 78,0 % der Fälle an die erste Stelle und in 86,4 % unter die ersten fünf. Bei denselben Fällen erreichte gpt-6.1-sol, das Standardmodell, 71,2 % und 82,8 %."
+            "description": "In einer Auswertung von 250 klinischen Fällen mit ihren Bildern (MedReaMM) setzte die Tiefenanalyse (Claude Opus 5.6) die Referenzdiagnose in 79,2 % der Fälle an die erste Stelle und in 88,0 % unter die ersten fünf. Bei denselben Fällen erreichte gpt-6.1-sol, das Standardmodell, 70,4 % und 82,8 %."
           },
           "reference": "📊 Vollständige Ergebnisse, Methodik und Konfiguration einsehbar unter:",
           "repository": "DxGPT-Bench-Lab Repository",
