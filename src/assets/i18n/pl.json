@@ -179,7 +179,7 @@
         "title": "Baza testowa zaprojektowana, aby zakłócać system",
         "description": "Ocena łączy trzy uzupełniające się zbiory danych:",
         "sources": "Źródła przypadków:",
-        "source1": "Przypadki narracyjne: 300 przypadków w formie wolnego tekstu. Główny wynik pochodzi z 210 rzeczywistych przypadków zweryfikowanych przez lekarza: 150 opisów przypadków opublikowanych w PubMed między lipcem a październikiem 2026 r., prawie wszystkich po dacie odcięcia danych treningowych modeli, oraz 60 przypadków z izby przyjęć w języku hiszpańskim. Zestaw obejmuje też 60 pytań egzaminacyjnych (MedQA i MedBullets) i 30 syntetycznych przypadków chorób rzadkich.",
+        "source1": "Przypadki narracyjne: 300 przypadków w formie wolnego tekstu. Główny wynik pochodzi z 210 rzeczywistych przypadków zweryfikowanych przez lekarza: 150 opisów przypadków opublikowanych w PubMed między lipcem a październikiem 2026 r., prawie wszystkich po dacie odcięcia danych treningowych modeli (z wyjątkiem modelu Claude Opus 5.6, trenowanego na danych do października 2026 r.), oraz 60 przypadków z izby przyjęć w języku hiszpańskim. Zestaw obejmuje też 60 pytań egzaminacyjnych (MedQA i MedBullets) i 30 syntetycznych przypadków chorób rzadkich.",
         "source2": "Choroby rzadkie: 2907 przypadków opisanych terminami HPO, z DDD, RAMEDIS, LIRICAL, MyGene2, MME i HMS.",
         "source3": "Obrazy: 250 zweryfikowanych przez ekspertów przypadków MedReaMM wraz z obrazami medycznymi.",
         "source4": "Niezależny tor HPO: 3 017 przypadków chorób rzadkich z DDD, RAMEDIS, LIRICAL, MyGene2, MME i HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Ocena z obrazami",
-            "description": "W ocenie 250 przypadków klinicznych z obrazami (MedReaMM) analiza pogłębiona (Claude Fable 5.2) umieściła rozpoznanie referencyjne na pierwszym miejscu w 78,0% przypadków, a wśród pierwszych pięciu w 86,4%. Na tych samych przypadkach gpt-6.1-sol, model domyślny, osiągnął 71,2% i 82,8%."
+            "description": "W ocenie 250 przypadków klinicznych z obrazami (MedReaMM) analiza pogłębiona (Claude Opus 5.6) umieściła rozpoznanie referencyjne na pierwszym miejscu w 79,2% przypadków, a wśród pierwszych pięciu w 88,0%. Na tych samych przypadkach gpt-6.1-sol, model domyślny, osiągnął 70,4% i 82,8%."
           },
           "reference": "📊 Pełne wyniki, metodologia i konfiguracja do wglądu na:",
           "repository": "Repozytorium DxGPT-Bench-Lab",

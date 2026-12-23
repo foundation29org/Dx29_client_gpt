@@ -140,11 +140,11 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
     showErrorCall2: boolean = false;
     callingAI: boolean = false;
     private forceDiagnosisNext = false;
-    // Modo avanzado (Claude Fable 5.2): se ofrece tras un voto negativo o desde un botón,
+    // Modo avanzado (Claude Opus 5.6): se ofrece tras un voto negativo o desde un botón,
     // una vez por caso. Antes se pregunta por qué no convencieron los resultados
     // (motivos cerrados, sin texto libre).
     readonly advancedReasons = ['missing_suspected', 'too_generic', 'not_matching', 'want_second_opinion', 'other'];
-    private static readonly ADVANCED_MODEL = 'claudefable52';
+    private static readonly ADVANCED_MODEL = 'claudeopus56';
     private advancedUsedForCase = false;
     private pendingAdvanced: { reason: string; source: 'vote_down' | 'button' } | null = null;
     // Los resultados que se ven ahora vienen del modo avanzado
@@ -2977,7 +2977,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy {
     }
 
     // Webs que aún no tienen el análisis en profundidad. SaludGPT (Aragón), hasta que
-    // apruebe que los casos se procesen con Claude Fable (12-nov-2026). Va a la par con
+    // apruebe que los casos se procesen con Claude (12-nov-2026). Va a la par con
     // ADVANCED_EXCLUDED_TENANT_PREFIXES en Server/services/advancedDiagnose.js.
     private static readonly ADVANCED_EXCLUDED_TENANT_PREFIXES = ['salud-gpt'];
 
