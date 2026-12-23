@@ -179,7 +179,7 @@
         "title": "Un banc de proves dissenyat per desafiar el sistema",
         "description": "L'avaluació combina tres conjunts complementaris:",
         "sources": "Fonts de casos:",
-        "source1": "Casos narratius: 300 casos en text lliure. La xifra principal surt dels 210 casos reals validats per un metge: 150 casos clínics publicats a PubMed entre juliol i octubre de 2026, gairebé tots posteriors a la data de tall dels models, i 60 casos d'urgències en castellà. Completen el conjunt 60 preguntes d'examen (MedQA i MedBullets) i 30 casos sintètics de malalties rares.",
+        "source1": "Casos narratius: 300 casos en text lliure. La xifra principal surt dels 210 casos reals validats per un metge: 150 casos clínics publicats a PubMed entre juliol i octubre de 2026, gairebé tots posteriors a la data de tall dels models (excepte en el cas de Claude Opus 5.6, entrenat amb dades fins a l'octubre de 2026), i 60 casos d'urgències en castellà. Completen el conjunt 60 preguntes d'examen (MedQA i MedBullets) i 30 casos sintètics de malalties rares.",
         "source2": "Malalties rares: 2.907 casos descrits amb termes HPO, de DDD, RAMEDIS, LIRICAL, MyGene2, MME i HMS.",
         "source3": "Imatges: 250 casos de MedReaMM amb les seves imatges mèdiques, validats per experts.",
         "source4": "Track HPO independent: 3.017 casos de malalties rares de DDD, RAMEDIS, LIRICAL, MyGene2, MME i HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Avaluació amb imatges",
-            "description": "En una avaluació de 250 casos clínics amb les seves imatges (MedReaMM), l'anàlisi en profunditat (Claude Fable 5.2) va situar el diagnòstic de referència en primera posició en el 78,0% dels casos i entre els cinc primers en el 86,4%. Amb els mateixos casos, gpt-6.1-sol, el model per defecte, ho va fer en el 71,2% i el 82,8%."
+            "description": "En una avaluació de 250 casos clínics amb les seves imatges (MedReaMM), l'anàlisi en profunditat (Claude Opus 5.6) va situar el diagnòstic de referència en primera posició en el 79,2% dels casos i entre els cinc primers en el 88,0%. Amb els mateixos casos, gpt-6.1-sol, el model per defecte, ho va fer en el 70,4% i el 82,8%."
           },
           "reference": "📊 Resultats complets, metodologia i configuració auditables a:",
           "repository": "Repositori DxGPT-Bench-Lab",

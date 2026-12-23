@@ -179,7 +179,7 @@
         "title": "Um banco de ensaio concebido para desafiar o sistema",
         "description": "A avaliação combina três conjuntos de dados complementares:",
         "sources": "Origens dos casos:",
-        "source1": "Casos narrativos: 300 casos em texto livre. O valor principal vem dos 210 casos reais validados por um médico: 150 relatos de caso publicados no PubMed entre julho e outubro de 2026, quase todos posteriores à data de corte dos modelos, e 60 casos de urgência em espanhol. O conjunto inclui ainda 60 perguntas de exame (MedQA e MedBullets) e 30 casos sintéticos de doenças raras.",
+        "source1": "Casos narrativos: 300 casos em texto livre. O valor principal vem dos 210 casos reais validados por um médico: 150 relatos de caso publicados no PubMed entre julho e outubro de 2026, quase todos posteriores à data de corte dos modelos (exceto no caso do Claude Opus 5.6, treinado com dados até outubro de 2026), e 60 casos de urgência em espanhol. O conjunto inclui ainda 60 perguntas de exame (MedQA e MedBullets) e 30 casos sintéticos de doenças raras.",
         "source2": "Doenças raras: 2.907 casos descritos com termos HPO, de DDD, RAMEDIS, LIRICAL, MyGene2, MME e HMS.",
         "source3": "Imagens: 250 casos do MedReaMM com as suas imagens médicas, validados por especialistas.",
         "source4": "Track HPO independente: 3.017 casos de doenças raras de DDD, RAMEDIS, LIRICAL, MyGene2, MME e HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Avaliação com imagens",
-            "description": "Numa avaliação de 250 casos clínicos com as suas imagens (MedReaMM), a análise aprofundada (Claude Fable 5.2) colocou o diagnóstico de referência em primeiro lugar em 78,0% dos casos e entre os cinco primeiros em 86,4%. Com os mesmos casos, o gpt-6.1-sol, o modelo padrão, chegou a 71,2% e 82,8%."
+            "description": "Numa avaliação de 250 casos clínicos com as suas imagens (MedReaMM), a análise aprofundada (Claude Opus 5.6) colocou o diagnóstico de referência em primeiro lugar em 79,2% dos casos e entre os cinco primeiros em 88,0%. Com os mesmos casos, o gpt-6.1-sol, o modelo padrão, chegou a 70,4% e 82,8%."
           },
           "reference": "📊 Resultados completos, metodologia e configuração disponíveis em:",
           "repository": "Repositório DxGPT-Bench-Lab",

@@ -316,7 +316,7 @@
         <!-- Result feedback and refinement -->
         <div class="results-feedback" *ngIf="topRelatedConditions.length>0">
           <div class="results-feedback__group">
-            <!-- Con resultados del análisis en profundidad se pregunta por él: su voto se guarda con el modelo de Fable -->
+            <!-- Con resultados del análisis en profundidad se pregunta por él: su voto se guarda con el modelo avanzado -->
             <h2 class="results-feedback__title" id="vote-title">{{ (resultsAreAdvanced ? 'diagnosis.advanced.voteTitle' : 'land.Indicates the quality of the result') | translate }}</h2>
             <div class="results-feedback__actions" role="group" aria-labelledby="vote-title">
               <ng-container *ngIf="!sendingVote; else loadingSpinner">
