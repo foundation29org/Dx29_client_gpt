@@ -179,7 +179,7 @@
         "title": "Un banco de pruebas diseñado para desafiar el sistema",
         "description": "La evaluación combina tres conjuntos complementarios:",
         "sources": "Fuentes de casos:",
-        "source1": "Casos narrativos: 300 casos en texto libre. La cifra principal sale de los 210 casos reales validados por un médico: 150 casos clínicos publicados en PubMed entre julio y octubre de 2026, casi todos posteriores a la fecha de corte de los modelos, y 60 casos de urgencias en español. Completan el conjunto 60 preguntas de examen (MedQA y MedBullets) y 30 casos sintéticos de enfermedades raras.",
+        "source1": "Casos narrativos: 300 casos en texto libre. La cifra principal sale de los 210 casos reales validados por un médico: 150 casos clínicos publicados en PubMed entre julio y octubre de 2026, casi todos posteriores a la fecha de corte de los modelos (salvo en el caso de Claude Opus 5.6, entrenado con datos hasta octubre de 2026), y 60 casos de urgencias en español. Completan el conjunto 60 preguntas de examen (MedQA y MedBullets) y 30 casos sintéticos de enfermedades raras.",
         "source2": "Enfermedades raras: 2.907 casos descritos con términos HPO, de DDD, RAMEDIS, LIRICAL, MyGene2, MME y HMS.",
         "source3": "Imágenes: 250 casos de MedReaMM con sus imágenes médicas, validados por expertos.",
         "source4": "Track HPO independiente: 3.017 casos de enfermedades raras de DDD, RAMEDIS, LIRICAL, MyGene2, MME y HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Evaluación con imágenes",
-            "description": "En una evaluación de 250 casos clínicos con sus imágenes (MedReaMM), el análisis en profundidad (Claude Fable 5.2) situó el diagnóstico de referencia en primera posición en el 78,0% de los casos y entre las cinco primeras en el 86,4%. Con los mismos casos, gpt-6.1-sol, el modelo por defecto, lo hizo en el 71,2% y el 82,8%."
+            "description": "En una evaluación de 250 casos clínicos con sus imágenes (MedReaMM), el análisis en profundidad (Claude Opus 5.6) situó el diagnóstico de referencia en primera posición en el 79,2% de los casos y entre las cinco primeras en el 88,0%. Con los mismos casos, gpt-6.1-sol, el modelo por defecto, lo hizo en el 70,4% y el 82,8%."
           },
           "reference": "📊 Resultados completos, metodología y configuración auditables en:",
           "repository": "Repositorio DxGPT-Bench-Lab",

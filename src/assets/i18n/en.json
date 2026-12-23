@@ -179,7 +179,7 @@
         "title": "A testbed designed to challenge the system",
         "description": "The evaluation combines three complementary datasets:",
         "sources": "Case sources:",
-        "source1": "Narrative cases: 300 free-text cases. The headline figure comes from the 210 real cases validated by a physician: 150 case reports published in PubMed between July and October 2026, almost all after the models' training cutoff, and 60 emergency department cases in Spanish. The set also includes 60 exam questions (MedQA and MedBullets) and 30 synthetic rare-disease cases.",
+        "source1": "Narrative cases: 300 free-text cases. The headline figure comes from the 210 real cases validated by a physician: 150 case reports published in PubMed between July and October 2026, almost all after the models' training cutoff (except for Claude Opus 5.6, trained on data up to October 2026), and 60 emergency department cases in Spanish. The set also includes 60 exam questions (MedQA and MedBullets) and 30 synthetic rare-disease cases.",
         "source2": "Rare diseases: 2,907 cases described with HPO terms, from DDD, RAMEDIS, LIRICAL, MyGene2, MME and HMS.",
         "source3": "Images: 250 expert-validated MedReaMM cases with their medical images.",
         "source4": "Independent HPO track: 3,017 rare-disease cases from DDD, RAMEDIS, LIRICAL, MyGene2, MME and HMS.",
@@ -330,7 +330,7 @@
           },
           "multimodal": {
             "title": "Evaluation with images",
-            "description": "In an evaluation of 250 clinical cases with their images (MedReaMM), in-depth analysis (Claude Fable 5.2) ranked the reference diagnosis first in 78.0% of cases and within the top five in 86.4%. On the same cases, gpt-6.1-sol, the default model, did so in 71.2% and 82.8%."
+            "description": "In an evaluation of 250 clinical cases with their images (MedReaMM), in-depth analysis (Claude Opus 5.6) ranked the reference diagnosis first in 79.2% of cases and within the top five in 88.0%. On the same cases, gpt-6.1-sol, the default model, did so in 70.4% and 82.8%."
           },
           "reference": "📊 Full results, methodology and configuration available at:",
           "repository": "DxGPT-Bench-Lab Repository",
