@@ -53,3 +53,5 @@ Thumbs.db
 /src/environments/*
 
 /Docs
+!/src/environments/*.sample
+!/src/environments/environment.model.ts

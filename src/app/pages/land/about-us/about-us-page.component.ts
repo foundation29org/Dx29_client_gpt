@@ -27,7 +27,7 @@ export interface BenchModel {
     radarDefault?: boolean;
     keyLabel?: boolean;
     isProd?: boolean;
-    // En producción como modo avanzado del diagnóstico (Claude Fable 5.2, nov-2026)
+    // En producción como modo avanzado del diagnóstico (Claude Opus 5.6 desde el 23-dic-2026; antes Fable 5.2)
     isAdvanced?: boolean;
     boldModel?: boolean;
     greenBadgeCov?: boolean;
@@ -42,7 +42,7 @@ export interface BenchModel {
 })
 export class AboutUsPageComponent {
 
-    // SaludGPT aún no tiene el análisis en profundidad: allí no se marca Fable como tal
+    // SaludGPT aún no tiene el análisis en profundidad: allí no se marca ningún modelo como tal
     readonly showAdvancedBadge = !String(environment.tenantId || '').startsWith('salud-gpt');
 
     _startTime: any;
@@ -52,20 +52,22 @@ export class AboutUsPageComponent {
     // posteriores al corte de los modelos y 60 de urgencias en español), prompt de producción
     // («5» diagnósticos), juez Gemini 3.8 Flash con graded_v3 y acierto estricto (misma
     // enfermedad). Tiempo: mediana por caso con 8 llamadas en paralelo (4 en Claude). Los 6
-    // modelos de la línea base (6-nov-2026) y 17 más con la misma configuración (11-nov-2026),
+    // modelos de la línea base (6-nov-2026) y los añadidos con la misma configuración (17 el
+    // 11-nov-2026, astra63 y sol62 el 17-dic, opus56 el 22-dic; opus56 se entrenó hasta oct-2026),
     // en eval/bench/pipelines/pipeline_v5/main/output/narrative_v2/juanjo_classic_v2_n5/*__v0_2.
     readonly benchTotalCases = 210;
 
     readonly models: BenchModel[] = [
-        { id: 'fable52', name: 'Claude Fable 5.2 low', short: 'Claude Fable 5.2', family: 'fable', effort: 1, r1: 77.1, r3: 89.5, r5: 91.4, cov: 91.4, avgPos: 1.240, sec: 14.4, secDisplay: '14,4s', p1: 162, p23: 26, p45: 4, p6p: 0, color: '#b91c1c', radarDefault: true, keyLabel: true, boldModel: true, isAdvanced: true },
+        { id: 'fable52', name: 'Claude Fable 5.2 low', short: 'Claude Fable 5.2', family: 'fable', effort: 1, r1: 77.1, r3: 89.5, r5: 91.4, cov: 91.4, avgPos: 1.240, sec: 14.4, secDisplay: '14,4s', p1: 162, p23: 26, p45: 4, p6p: 0, color: '#b91c1c', radarDefault: true, keyLabel: true, boldModel: true },
+        { id: 'opus56', name: 'Claude Opus 5.6 low', short: 'Claude Opus 5.6', family: 'opus56', effort: 1, r1: 73.3, r3: 83.3, r5: 85.7, cov: 85.7, avgPos: 1.222, sec: 15.0, secDisplay: '15,0s', p1: 154, p23: 21, p45: 5, p6p: 0, color: '#db2777', radarDefault: true, keyLabel: true, boldModel: true, isAdvanced: true },
         { id: 'sol61med', name: 'gpt-6.1-sol medium', short: 'gpt-6.1-sol med', family: 'sol61', effort: 2, r1: 66.7, r3: 80.5, r5: 83.8, cov: 83.8, avgPos: 1.341, sec: 20.8, secDisplay: '20,8s', p1: 140, p23: 29, p45: 7, p6p: 0, color: '#475569', radarDefault: false, keyLabel: false, boldModel: true },
-        { id: 'opus55', name: 'Claude Opus 5.5 low', short: 'Claude Opus 5.5', family: 'opus55', effort: 1, r1: 66.2, r3: 82.4, r5: 85.2, cov: 85.2, avgPos: 1.346, sec: 12.8, secDisplay: '12,8s', p1: 139, p23: 34, p45: 6, p6p: 0, color: '#ef4444', radarDefault: true, keyLabel: true, boldModel: true },
+        { id: 'opus55', name: 'Claude Opus 5.5 low', short: 'Claude Opus 5.5', family: 'opus55', effort: 1, r1: 66.2, r3: 82.4, r5: 85.2, cov: 85.2, avgPos: 1.346, sec: 12.8, secDisplay: '12,8s', p1: 139, p23: 34, p45: 6, p6p: 0, color: '#ef4444', radarDefault: false, keyLabel: false, boldModel: true },
         { id: 'gem4carbon', name: 'gemini-4-carbon low', short: 'gemini-4-carbon', family: 'gem4c', effort: 1, r1: 64.8, r3: 82.9, r5: 87.1, cov: 87.1, avgPos: 1.410, sec: 15.2, secDisplay: '15,2s', p1: 136, p23: 38, p45: 9, p6p: 0, color: '#1d4ed8', radarDefault: true, keyLabel: true },
         { id: 'sol61', name: 'gpt-6.1-sol low', short: 'gpt-6.1-sol ⭐', family: 'sol61', effort: 1, r1: 64.8, r3: 83.3, r5: 86.2, cov: 86.2, avgPos: 1.381, sec: 18.2, secDisplay: '18,2s', p1: 136, p23: 39, p45: 6, p6p: 0, color: '#0f172a', radarDefault: true, keyLabel: true, isProd: true, boldModel: true },
         { id: 'astra63', name: 'gpt-6.3-astra low', short: 'gpt-6.3-astra', family: 'astra63', effort: 1, r1: 64.8, r3: 82.4, r5: 86.2, cov: 86.2, avgPos: 1.414, sec: 29.9, secDisplay: '29,9s', p1: 136, p23: 37, p45: 8, p6p: 0, color: '#c026d3', radarDefault: false, keyLabel: true },
         { id: 'opus5', name: 'Claude Opus 5 low', short: 'Claude Opus 5', family: 'opus5', effort: 1, r1: 63.3, r3: 81.0, r5: 84.3, cov: 84.3, avgPos: 1.390, sec: 18.9, secDisplay: '18,9s', p1: 133, p23: 37, p45: 7, p6p: 0, color: '#f87171', radarDefault: false, keyLabel: false },
         { id: 'gem4argon', name: 'gemini-4-argon low', short: 'gemini-4-argon', family: 'gem4a', effort: 1, r1: 63.3, r3: 81.0, r5: 84.8, cov: 84.8, avgPos: 1.404, sec: 18.2, secDisplay: '18,2s', p1: 133, p23: 37, p45: 8, p6p: 0, color: '#3b82f6', radarDefault: false, keyLabel: true },
-        { id: 'sol62', name: 'gpt-6.2-sol low', short: 'gpt-6.2-sol', family: 'sol62', effort: 1, r1: 62.4, r3: 81.4, r5: 85.7, cov: 85.7, avgPos: 1.478, sec: 10.5, secDisplay: '10,5s', p1: 131, p23: 40, p45: 9, p6p: 0, color: '#4f46e5', radarDefault: false, keyLabel: true },
+        { id: 'sol62', name: 'gpt-6.2-sol low', short: 'gpt-6.2-sol', family: 'sol62', effort: 1, r1: 62.4, r3: 81.4, r5: 85.7, cov: 85.7, avgPos: 1.478, sec: 10.5, secDisplay: '10,5s', p1: 131, p23: 40, p45: 9, p6p: 0, color: '#4f46e5', radarDefault: false, keyLabel: false },
         { id: 'terra56med', name: 'gpt-5.6-terra medium', short: 'gpt-5.6-terra med', family: 'terra', effort: 2, r1: 61.0, r3: 80.5, r5: 82.9, cov: 82.9, avgPos: 1.402, sec: 9.6, secDisplay: '9,6s', p1: 128, p23: 41, p45: 5, p6p: 0, color: '#10b981', radarDefault: false, keyLabel: false },
         { id: 'terra56high', name: 'gpt-5.6-terra high', short: 'gpt-5.6-terra high', family: 'terra', effort: 3, r1: 60.5, r3: 80.5, r5: 82.9, cov: 82.9, avgPos: 1.379, sec: 12.4, secDisplay: '12,4s', p1: 127, p23: 42, p45: 5, p6p: 0, color: '#6ee7b7', radarDefault: false, keyLabel: false },
         { id: 'sonnet55', name: 'Claude Sonnet 5.5 low', short: 'Claude Sonnet 5.5', family: 'sonnet', effort: 1, r1: 59.5, r3: 76.2, r5: 78.6, cov: 78.6, avgPos: 1.370, sec: 10.3, secDisplay: '10,3s', p1: 125, p23: 35, p45: 5, p6p: 0, color: '#fb923c', radarDefault: false, keyLabel: true },

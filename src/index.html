@@ -33,6 +33,17 @@
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 
+  <!-- App instalable (PWA). Va después del favicon: BrandingService.updateFavicon cambia el
+       primer link[rel*='icon'] y no debe tocar el apple-touch-icon. Fuera de DxGPT (SaludGPT)
+       pwa.service.ts quita el manifest y el icono. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="apple-touch-icon" href="assets/img/pwa/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DxGPT">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <!-- Precarga el JSON de idioma en paralelo con el JS: la app espera a tenerlo antes de pintar
        (loadInitialLang en app.module.ts). Misma regla que LangService.resolveInitialLang -->
   <script>
