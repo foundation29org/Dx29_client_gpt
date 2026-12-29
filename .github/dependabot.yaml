@@ -8,10 +8,47 @@ updates:
     labels:
       - '📦 dependencies'
     groups:
+      # Los paquetes de Angular van siempre juntos: con versiones distintas, npm ci falla.
+      angular:
+        patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+          - '@ngtools/*'
+      angular-security:
+        applies-to: 'security-updates'
+        patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+          - '@ngtools/*'
+      # El resto, agrupado solo en versiones menores y parches. Las mayores llegan de una en una.
+      # Hay que excluir aquí los paquetes de arriba: Dependabot da prioridad a estos grupos.
       production-dependencies:
         dependency-type: 'production'
+        update-types: ['minor', 'patch']
+        exclude-patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+          - '@ngtools/*'
       development-dependencies:
         dependency-type: 'development'
+        update-types: ['minor', 'patch']
+        exclude-patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+          - '@ngtools/*'
+    # Los saltos de versión mayor de Angular se hacen a mano, con ng update.
+    ignore:
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular-devkit/*'
+        update-types: ['version-update:semver-major']
+      # Cada versión de Angular admite solo unas versiones de TypeScript.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     cooldown:
       default-days: 3
       semver-major-days: 7
