@@ -1,4 +1,4 @@
-import { Component, ViewChild, ViewChildren, ElementRef, QueryList, Renderer2, TemplateRef } from '@angular/core';
+import { Component, ViewChild, ViewChildren, ElementRef, QueryList, Renderer2, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
@@ -17,6 +17,7 @@ import { filter } from 'rxjs/operators';
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

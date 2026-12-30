@@ -1,4 +1,4 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { BrandingService } from 'app/shared/services/branding.service';
 
@@ -6,6 +6,7 @@ import { BrandingService } from 'app/shared/services/branding.service';
     selector: 'app-faqs-page',
     templateUrl: './faqs-page.component.html',
     styleUrls: ['./faqs-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

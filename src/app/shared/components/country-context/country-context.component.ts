@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountryContextService } from 'app/shared/services/country-context.service';
@@ -14,6 +14,7 @@ import { CountryContextService } from 'app/shared/services/country-context.servi
   standalone: true,
   imports: [CommonModule, TranslateModule],
   templateUrl: './country-context.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./country-context.component.scss']
 })
 export class CountryContextComponent {

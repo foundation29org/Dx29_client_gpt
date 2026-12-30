@@ -5,7 +5,10 @@
     "skipLibCheck": true,
     "module": "es2020",
     "outDir": "./dist/out-tsc",
-    "baseUrl": "src",
+    "paths": {
+      "app/*": ["./src/app/*"],
+      "environments/*": ["./src/environments/*"]
+    },
     "sourceMap": false,
     "declaration": false,
     "moduleResolution": "bundler",
@@ -22,6 +25,7 @@
     "strict": true
   },
   "angularCompilerOptions": {
-    "preserveWhitespaces": false
+    "preserveWhitespaces": false,
+    "strictTemplates": false
   }
 }

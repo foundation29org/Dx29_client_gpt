@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, OnDestroy, PLATFORM_ID, ViewChild, ElementRef, ViewChildren, QueryList, Renderer2, TemplateRef } from '@angular/core';
+import { Component, Inject, OnInit, OnDestroy, PLATFORM_ID, ViewChild, ElementRef, ViewChildren, QueryList, Renderer2, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription, firstValueFrom } from 'rxjs';
@@ -65,6 +65,7 @@ class WebSocketConnectCancelled extends Error {
     templateUrl: './undiagnosed-page.component.html',
     styleUrls: ['./undiagnosed-page.component.scss'],
     providers: [ApiDx29ServerService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm, FormGroup, Validators, FormControl } from '@angular/forms';
 import { HttpClient } from "@angular/common/http";
 import { environment } from 'environments/environment';
@@ -16,6 +16,7 @@ declare let gtag: any;
     selector: 'app-feedback-page',
     templateUrl: './feedback-page.component.html',
     styleUrls: ['./feedback-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

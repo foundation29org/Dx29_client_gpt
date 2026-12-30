@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, HostListener, Inject, OnDestroy, PLATFORM_ID, ViewChild, TemplateRef } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, Inject, OnDestroy, PLATFORM_ID, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,6 +17,7 @@ declare let gtag: any;
     templateUrl: './navbar-dx29.component.html',
     styleUrls: ['./navbar-dx29.component.scss'],
     providers: [LangService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

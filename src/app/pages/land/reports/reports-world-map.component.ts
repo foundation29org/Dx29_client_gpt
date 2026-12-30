@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnChanges, OnInit, PLATFORM_ID, SimpleChanges } from '@angular/core';
+import { Component, Inject, Input, OnChanges, OnInit, PLATFORM_ID, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import type { WorldMap } from './world-map';
 
@@ -33,6 +33,7 @@ interface MapTip {
   selector: 'app-reports-world-map',
   templateUrl: './reports-world-map.component.html',
   styleUrls: ['./reports-world-map.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ReportsWorldMapComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AnalyticsService } from 'app/shared/services/analytics.service';
 import { BrandingService } from 'app/shared/services/branding.service';
@@ -15,6 +15,7 @@ const AUTO_HIDE_MS = 30000;
   selector: 'app-donate-prompt',
   templateUrl: './donate-prompt.component.html',
   styleUrls: ['./donate-prompt.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DonatePromptComponent implements OnInit, OnDestroy {

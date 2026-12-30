@@ -3,7 +3,8 @@ import {
   Inject,
   Renderer2,
   HostListener,
-  DOCUMENT
+  DOCUMENT,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { WINDOW } from 'app/shared/services/window.service';
 
@@ -12,6 +13,7 @@ import { WINDOW } from 'app/shared/services/window.service';
     selector: 'app-land-page-layout',
     templateUrl: './land-page-layout.component.html',
     styleUrls: ['./land-page-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

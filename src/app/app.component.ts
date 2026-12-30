@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy, NgZone, Inject, DOCUMENT, Optional, PLATFORM_ID, REQUEST } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, OnDestroy, NgZone, Inject, DOCUMENT, Optional, PLATFORM_ID, REQUEST, ChangeDetectionStrategy } from '@angular/core';
+import { Location, isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Router, NavigationEnd, NavigationStart, ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -25,6 +25,7 @@ import {
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
@@ -63,6 +64,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private titleService: Title, 
     private meta: Meta, 
     private activatedRoute: ActivatedRoute, 
+    private location: Location,
     private ngZone: NgZone, 
     private iconsService: IconsService,
     private uuidService: UuidService,
@@ -313,8 +315,10 @@ export class AppComponent implements OnInit, OnDestroy {
     this.setDocumentLang(this.translate.currentLang || this.translate.getDefaultLang());
     this.langChangeSubscription = this.translate.onLangChange.subscribe(({ lang }) => this.setDocumentLang(lang));
 
+    // Al prerenderizar, router.url aún es '/' y Angular no espera al cambio de título de después de
+    // navegar: la ruta se lee de Location para que cada página salga con su título y descripción
     const initialUrl = this.request?.url ||
-      (isBrowser ? this.document.location.pathname : this.router.url);
+      (isBrowser ? this.document.location.pathname : this.location.path());
     this.applySeoConfig(getSeoForUrl(initialUrl));
     this.changeMeta();
 
