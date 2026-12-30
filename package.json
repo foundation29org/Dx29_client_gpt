@@ -54,7 +54,7 @@
     "html2canvas": "1.4.1",
     "marked": "^15.0.12",
     "ngx-cookieconsent": "^8.0.0",
-    "ngx-spinner": "^19.0.0",
+    "ngx-spinner": "^22.0.1",
     "pdfmake": "^0.2.19",
     "rxjs": "~7.5.0",
     "sweetalert2": "10.16.9",
