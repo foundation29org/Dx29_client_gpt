@@ -1,11 +1,12 @@
 import {
-    Component,
-    ElementRef,
-    Inject,
-    OnDestroy,
-    OnInit,
-    PLATFORM_ID,
-    ViewChild
+  Component,
+  ElementRef,
+  Inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
@@ -29,6 +30,7 @@ import { ProgressCreep } from 'app/shared/utils/progress-creep';
     templateUrl: './beta-page.component.html',
     styleUrls: ['./beta-page.component.scss'],
     providers: [ApiDx29ServerService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BetaPageComponent implements OnInit, OnDestroy {

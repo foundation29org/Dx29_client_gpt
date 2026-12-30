@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { InsightsService } from 'app/shared/services/azureInsights.service';
 import { BrandingService } from 'app/shared/services/branding.service';
@@ -38,6 +38,7 @@ export interface BenchModel {
     selector: 'app-about-us-page',
     templateUrl: './about-us-page.component.html',
     styleUrls: ['./about-us-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AboutUsPageComponent {

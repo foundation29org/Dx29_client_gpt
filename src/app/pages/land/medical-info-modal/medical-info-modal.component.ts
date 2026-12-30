@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MedicalAnswerData } from './medical-answer.model';
@@ -7,6 +7,7 @@ import { MedicalAnswerData } from './medical-answer.model';
   selector: 'app-medical-info-modal',
   templateUrl: './medical-info-modal.component.html',
   styleUrls: ['./medical-info-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MedicalInfoModalComponent implements OnInit {

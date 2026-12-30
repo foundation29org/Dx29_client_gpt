@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { afterNextPaint } from 'app/shared/utils/after-next-paint';
 
@@ -9,6 +9,7 @@ export type IntentGateChoice = 'ask' | 'questions' | 'continue' | 'edit' | 'uplo
     selector: 'app-intent-gate-modal',
     templateUrl: './intent-gate-modal.component.html',
     styleUrls: ['./intent-gate-modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IntentGateModalComponent {

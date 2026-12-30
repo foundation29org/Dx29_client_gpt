@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -12,6 +12,7 @@ import { Clipboard } from '@angular/cdk/clipboard';
     selector: 'app-permalink-view-page',
     templateUrl: './permalink-view-page.component.html',
     styleUrls: ['./permalink-view-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PermalinkViewPageComponent implements OnInit, OnDestroy {

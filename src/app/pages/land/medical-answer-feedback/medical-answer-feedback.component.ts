@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClient } from '@angular/common/http';
@@ -12,6 +12,7 @@ import Swal from 'sweetalert2';
     selector: 'app-medical-answer-feedback',
     templateUrl: './medical-answer-feedback.component.html',
     styleUrls: ['./medical-answer-feedback.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MedicalAnswerFeedbackComponent {

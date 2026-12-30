@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { marked } from 'marked';
@@ -30,6 +30,7 @@ const CITATION_TIMEOUT_MS = 10000;
   selector: 'app-medical-answer-view',
   templateUrl: './medical-answer-view.component.html',
   styleUrls: ['./medical-answer-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MedicalAnswerViewComponent implements OnChanges, OnDestroy {

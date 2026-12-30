@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { BrandingService } from 'app/shared/services/branding.service';
 
@@ -6,6 +6,7 @@ import { BrandingService } from 'app/shared/services/branding.service';
     selector: 'app-collaboration',
     templateUrl: './collaboration.component.html',
     styleUrls: ['./collaboration.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CollaborationComponent implements OnInit {

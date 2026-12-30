@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { DictationError, DictationErrorCode, MAX_RECORDING_MS, VoiceDictationService } from 'app/shared/services/voice-dictation.service';
@@ -23,6 +23,7 @@ let nextId = 0;
   standalone: true,
   imports: [CommonModule, TranslateModule],
   templateUrl: './dictation-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./dictation-button.component.scss']
 })
 export class DictationButtonComponent implements OnInit, OnChanges, OnDestroy {

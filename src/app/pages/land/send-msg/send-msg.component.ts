@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild, Input, OnInit, Output, EventEmitter, TemplateRef } from '@angular/core';
+import { Component, OnDestroy, ViewChild, Input, OnInit, Output, EventEmitter, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { HttpClient } from "@angular/common/http";
 import { environment } from 'environments/environment';
@@ -18,6 +18,7 @@ declare let gtag: any;
     selector: 'app-send-msg',
     templateUrl: './send-msg.component.html',
     styleUrls: ['./send-msg.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 
