@@ -19,7 +19,7 @@
              (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
           <label for="textarea1" class="visually-hidden">{{'a11y.Patient description' | translate}}</label>
           <span id="textarea1-hint" class="visually-hidden">{{'land.Placeholder help' | translate}}</span>
-          <textarea #autoajustable id="textarea1" type="text" class="autoajustable searchTerm data-hj-allow"
+          <textarea #autoajustable id="textarea1" type="text" class="autoajustable searchTerm"
             [(ngModel)]="medicalTextOriginal" name="medicalTextOriginal" [attr.placeholder]="textareaPlaceholder"
             aria-describedby="textarea1-hint" [attr.aria-busy]="callingAI"
             (ngModelChange)="resizeTextArea()" (input)="resizeTextArea(); onMainTextInput($any($event.target).value)" (focus)="focusTextArea()" (click)="focusTextArea()" (blur)="restorePlaceholder()"
@@ -777,7 +777,7 @@
   </div>
   <div class="followup-body">
     <div class="followup-question-card">
-      <textarea #autoajustable2 id="textareaedit" rows="4" type="text" class="followup-textarea data-hj-allow"
+      <textarea #autoajustable2 id="textareaedit" rows="4" type="text" class="followup-textarea"
         [(ngModel)]="editmedicalText" name="editmedicalText" [attr.placeholder]="textareaPlaceholder"
         aria-labelledby="edit-description-title" aria-describedby="edit-char-count"
         (input)="autoResize($event)" (click)="focusTextArea()" (blur)="restorePlaceholder()"></textarea>

@@ -172,6 +172,6 @@ private postDiagnoseOrAsk(path: string, info: any) {
   }
 
   getPermalink(id: string) {
-    return this.http.get(environment.api + '/internal/permalink/' + id);
+    return this.http.get(environment.api + '/internal/permalink/' + encodeURIComponent(id));
   }
 }

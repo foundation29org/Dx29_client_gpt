@@ -70,6 +70,8 @@ export class DictationButtonComponent implements OnInit, OnChanges, OnDestroy {
     if (this.state === 'starting' || this.state === 'recording') {
       this.dictation.cancel();
     }
+    // If the microphone permission is still pending, begin() sees this and does not record
+    this.state = 'idle';
   }
 
   toggle(): void {
