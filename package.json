@@ -44,7 +44,7 @@
     "@fortawesome/fontawesome-free": "^6.7.1",
     "@microsoft/applicationinsights-web": "^2.5.11",
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
-    "@ngx-translate/core": "^16.0.4",
+    "@ngx-translate/core": "^18.2.0",
     "@ngx-translate/http-loader": "^16.0.1",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "5.2.0",
