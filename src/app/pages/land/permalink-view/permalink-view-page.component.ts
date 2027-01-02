@@ -7,7 +7,6 @@ import { ApiDx29ServerService } from 'app/shared/services/api-dx29-server.servic
 import { BrandingService, BrandingConfig } from 'app/shared/services/branding.service';
 import { AnalyticsService } from 'app/shared/services/analytics.service';
 import { Clipboard } from '@angular/cdk/clipboard';
-import { redactUrlParams } from 'app/shared/utils/url-privacy';
 
 @Component({
     selector: 'app-permalink-view-page',
@@ -57,8 +56,8 @@ export class PermalinkViewPageComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Track page view para permalink
     this.analyticsService.trackPageView('Permalink View', {
-      permalinkId: this.route.snapshot.paramMap.get('id') || '',
-      url: redactUrlParams(this.router.url)
+      // Without the id: it is all that is needed to open the report
+      url: '/result'
     });
 
     // Suscribirse a los cambios de configuración de branding

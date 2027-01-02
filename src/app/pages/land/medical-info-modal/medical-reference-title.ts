@@ -87,6 +87,13 @@ function pathSegments(parsed: URL | null): string[] {
         .filter(Boolean);
 }
 
+/** " › articles › PMC9115716": tramos separados por "›" o "·" con espacios alrededor. */
+function isBreadcrumb(text: string): boolean {
+    const [before, ...parts] = text.split(/[›·]/);
+    return parts.length > 0 && /^\s+$/.test(before) && parts.every((part, index) =>
+        /^\s/.test(part) && (index === parts.length - 1 ? part.length > 1 : part.length > 2 && /\s$/.test(part)));
+}
+
 /**
  * Perplexity a veces pega al título las migas de la URL:
  * "www.cdc.gov · creutzfeldt-jakob · hcpClinical Overview of CJD". El último tramo
@@ -107,7 +114,7 @@ function stripBreadcrumb(title: string, parsed: URL | null): string {
     const suffixStart = title.toLowerCase().lastIndexOf(host);
     if (suffixStart > 0) {
         const suffix = title.slice(suffixStart + host.length);
-        if (/^(?:\s+[›·]\s+[^›·]+)+$/.test(suffix)) {
+        if (isBreadcrumb(suffix)) {
             const head = title.slice(0, suffixStart).replace(/(?:https?:\/\/)?(?:www\d*\.)?$/i, '').trim();
             if (head) {
                 return head;
