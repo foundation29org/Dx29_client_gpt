@@ -780,7 +780,7 @@ export class MedicalAnswerViewComponent implements OnChanges, OnDestroy {
       .replace(/(?:\s*·\s*){2,}/g, ' · ')
       .replace(/\s*·\s*/g, ' · ')
       .replace(/[ \t]+/g, ' ')
-      .replace(/^(?:\s*·\s*)+|(?:\s*·\s*)+$/g, '')
+      .replace(/^ ?· | · ?$/g, '')
       .trim();
   }
 
