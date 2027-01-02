@@ -290,7 +290,7 @@ export class NavbarD29Component implements OnDestroy {
             this.translate.use(lang.code);
             foundlang = true;
             localStorage.setItem('lang', lang.code);
-            this.searchLangName(lang.name);
+            this.searchLangName(lang.code);
             break;
           }
         }
